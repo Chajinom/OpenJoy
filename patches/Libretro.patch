@@ -1,0 +1,15 @@
+diff --git a/ui/drivers/cocoa/cocoa_common.m b/ui/drivers/cocoa/cocoa_common.m
+index f43ab41..b267dcb 100644
+--- a/ui/drivers/cocoa/cocoa_common.m
++++ b/ui/drivers/cocoa/cocoa_common.m
+@@ -149,7 +149,9 @@ + (CocoaView*)get
+       view.displayLink = [CADisplayLink displayLinkWithTarget:view selector:@selector(step:)];
+ #if __IPHONE_OS_VERSION_MAX_ALLOWED >= 150000 || __TV_OS_VERSION_MAX_ALLOWED >= 150000
+       if (@available(iOS 15.0, tvOS 15.0, *))
+-         [view.displayLink setPreferredFrameRateRange:CAFrameRateRangeDefault];
++         /* Cap the runloop at 60fps: emulated systems run at 60fps or less, so
++          * letting ProMotion tick at 120Hz only doubles wakeups and presents. */
++         [view.displayLink setPreferredFrameRateRange:CAFrameRateRangeMake(60, 60, 60)];
+ #endif
+       [view.displayLink addToRunLoop:[NSRunLoop currentRunLoop] forMode:NSDefaultRunLoopMode];
+ #elif defined(OSX) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 140000
