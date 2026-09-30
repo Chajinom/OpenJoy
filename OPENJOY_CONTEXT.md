@@ -78,8 +78,11 @@ Archivos clave:
 - Display name, strings localizados (todos los `.lproj`), splash, logo del
   menú, textos de settings/about.
 - Nuevo icono iOS 26 en `AppIcon.appiconset` (variantes Default/Dark/Clear/
-  Tinted, formato `universal`). Los iconos alternativos (Halloween, Retro,
-  Xmas, Rainbow…) siguen con arte viejo de ManicEMU.
+  Tinted, formato `universal`). Los 9 iconos alternativos restantes (Lily,
+  Unity, ChineseNewYear, Xmas, Pixel32, Halloween, Dark, Retro, Color) usan
+  arte de fénix generado con Seedream 5 Pro. Los 3 Rainbow/Pride fueron
+  eliminados del catálogo, del picker (DesktopIconCollectionViewCell) y de
+  `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES`.
 - `NSUbiquitousContainerName` → `OpenJoy` (nombre de carpeta en Files.app).
 - Product name del archive → `OpenJoy.app`.
 - Los skins de gamepad `.manicskin` aún dicen "MANIC EMU" (pendiente: editar

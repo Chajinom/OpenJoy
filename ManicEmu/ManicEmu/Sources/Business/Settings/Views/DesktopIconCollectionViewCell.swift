@@ -109,9 +109,6 @@ class DesktopIconCollectionViewCell: UICollectionViewCell {
         
         let icons = ["AppIcon",
                      "AppIcon_Lily",
-                     "AppIcon_Rainbow1",
-                     "AppIcon_Rainbow2",
-                     "AppIcon_Rainbow3",
                      "AppIcon_Unity",
                      "AppIcon_ChineseNewYear",
                      "AppIcon_Xmas",
