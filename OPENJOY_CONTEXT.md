@@ -104,9 +104,12 @@ Arquitectura: `OpenJoy.app` contiene `JITEnabler.appex` + `OpenJoyTunnel.appex`.
   Xcode lo agrega solo en dev builds).
 
 ### Repo / GitHub
-- Repo git inicializado en raíz, checkpoint `fde40a9` (único commit).
+- Repo git inicializado en raíz. Commits: `fde40a9` checkpoint,
+  `9d34355` context doc, `01477d7` debrand de skins (JPEGs), `f706739`
+  watermark vectorial FLEX + build 13.
 - Push a **`github.com/Chajinom/OpenJoy`** (privado), branch `main`.
-- `git-lfs` no instalado; filtro LFS desactivado en este repo.
+- `git-lfs` 3.8.0 instalado (brew); los `.manicskin` ahora sí pasan por
+  LFS. Otra máquina que clone necesita `brew install git-lfs`.
 
 ## 5. JIT: lo que funciona y lo que NO
 
@@ -161,9 +164,12 @@ git -C Dependencies/Libretro apply ../../patches/Libretro.patch
 - [x] ~~Skins de gamepad~~ — HECHO 2026-09-30: 205 logos "MANIC EMU"
   removidos de JPEGs embebidos en PDFs de 37 skins (inpaint por
   interpolación + rebuild de PDF/xref); info.json de 70 skins y 14
-  `.skininfo` renombrados a OpenJoy. FLEX skins no tenían logo.
-  Pipeline en /tmp/skin_inspect (scan.json/final_jobs.json) si hay que
-  re-correr. Decisión: arte limpio sin marca (no se estampa OPENJOY).
+  `.skininfo` renombrados a OpenJoy. **Corrección:** los FLEX SÍ tenían
+  logo — vectorial, no JPEG: bloque `q…Q` de glifos (122x10pt, 10
+  subpaths) en el content stream Flate de cada background PDF.
+  Eliminado en `f706739`: 204 PDFs en 34 skins FLEX, xref reconstruido,
+  `/Length` indirecto actualizado. Pipeline: /tmp/flex_dewatermark2.py.
+  Decisión: arte limpio sin marca (no se estampa OPENJOY).
 - [ ] Reemplazar arte de iconos alternativos (Halloween/Xmas/Retro/etc.
   aún con logo "M" viejo — requiere arte nuevo, no automatizable)
 - [ ] Borrar la app vieja `com.chajinom.manicemu` del iPhone cuando sea seguro
@@ -172,9 +178,27 @@ git -C Dependencies/Libretro apply ../../patches/Libretro.patch
 ## 9. Notas operativas
 
 - Build: `xcodebuild` sobre `ManicEmu/ManicEmu.xcodeproj`, scheme
-  `ManicEmuSideload`, config release para archive.
+  `ManicEmuSideload`, flags `-skipPackagePluginValidation
+  -allowProvisioningUpdates -allowProvisioningDeviceRegistration`.
 - Device de pruebas: iPhone 17 Pro Max, UDID `00008150-000622411E00C01C`,
   nombre "iOCS17" — instalar con `xcodebuild` + `devicectl`.
+- **iPad de Omar** (Air 5, `00008103-000148A81150801E`, iOS 27.2):
+  build 13 desplegado vía devicectl. Pairing file de StikJIT
+  **pendiente** — es por-dispositivo; falta generarlo (cable USB o
+  pairing remoto). Save de Omega Ruby inyectado manualmente desde el
+  iPhone vía `devicectl copy` →
+  `Documents/3DS/sdmc/Nintendo 3DS/<id0>/<id1>/title/00040000/0011c400/data/00000001/main`.
+- **Sincronización de partidas:** `FilesSyncManager`/`Engine`/`Policy`
+  y `Settings.iCloudSyncEnableValue` retornan early-return/false bajo
+  `#if SIDE_LOAD` — el sync de archivos está compilado FUERA del build
+  sideload aunque el equipo de firma tiene entitlements de iCloud.
+  Para sync automático habría que destapar esos gates (~6 archivos) o
+  seguir con transferencias manuales por devicectl.
+- **Realm local:** `Dependencies/IceCream/Package.swift` apunta a
+  `Dependencies/realm-swift` vendored (patch s2geometry/Xcode-27);
+  edición local SIN commitear en el submódulo (upstream Daiuno no es
+  nuestro). `Dependencies/realm-swift` recibió `include/` y `Carthage/`
+  restaurados del checkout remoto.
 - iCloud: los documentos de usuario deben vivir en `container/Documents/` —
   Files.app solo expone ese directorio (ver AGENTS.md del usuario).
 - Warnings de build conocidos (no fatales): duplicado de package
