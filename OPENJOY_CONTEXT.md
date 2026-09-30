@@ -109,7 +109,10 @@ Arquitectura: `OpenJoy.app` contiene `JITEnabler.appex` + `OpenJoyTunnel.appex`.
 ### Repo / GitHub
 - Repo git inicializado en raíz. Commits: `fde40a9` checkpoint,
   `9d34355` context doc, `01477d7` debrand de skins (JPEGs), `f706739`
-  watermark vectorial FLEX + build 13.
+  watermark vectorial FLEX + build 13, `6e9d667` doc, `1589aaf` wordmark
+  PNG `app_title`→OPENJOY + strings sweep (148 .lproj), `a08f213`
+  iconos fénix Seedream, `4ef758a` doc, `742df60` eliminación
+  Pride/Rainbow + fix Package.resolved realm local.
 - Push a **`github.com/Chajinom/OpenJoy`** (privado), branch `main`.
 - `git-lfs` 3.8.0 instalado (brew); los `.manicskin` ahora sí pasan por
   LFS. Otra máquina que clone necesita `brew install git-lfs`.
@@ -122,15 +125,78 @@ Arquitectura: `OpenJoy.app` contiene `JITEnabler.appex` + `OpenJoyTunnel.appex`.
 | Sideload cert. gratis | ✅ | 7 días |
 | TestFlight / App Store | ❌ | `get-task-allow` se pierde al firmar distribución |
 
-**Ruta oficial pendiente:** iOS 26 introduce el entitlement
-`com.apple.developer.kernel.allow-jit` (managed — hay que solicitarlo a Apple
-en el portal: Identifiers → App ID → Capability Requests). Aprobación incierta.
-Si se aprueba: agregar el entitlement a `ManicEmu.entitlements` y verificar que
-dynarmic soporte el modelo W^X/`MAP_JIT` de iOS 26 (`JITAuthorizer`).
+### Pairing file 100% remoto (HECHO 2026-09-30, iPad de Omar)
 
-**Alternativa de testing con JIT:** registrar UDIDs de testers (hasta 100/año)
-en el portal y firmar dev builds. Cada dispositivo necesita su pairing file
-(generado con `pymobiledevice3`/`jitterbugpair`).
+Se logró generar e inyectar `pairingFile.plist` **sin cable USB y sin
+permiso de Local Network**, usando el pairing Xcode/CoreDevice ya
+existente entre el iPad y el Mac:
+
+1. `pymobiledevice3` (v11.20.2) abre un **RSD nativo** al iPad vía
+   `remotepairingd` (`establish_native_rsd(serial=UDID)`).
+2. El iPad expone 84 servicios RSD; el relevante es
+   `com.apple.dt.remotepairingdeviced.lockdown.shim.remote` — canal de
+   control de pairing como shim lockdown sobre RSD
+   (`start_lockdown_service`).
+3. `RemotePairingLockdownService.connect(autopair=True)` ejecuta
+   **pair-setup promptless**; al terminar lanza
+   `RemotePairingCompletedError` — es ÉXITO, no fallo (el dispositivo
+   cierra la conexión tras grabar la identidad del host).
+4. pymobiledevice3 guarda el record en
+   `~/.pymobiledevice3/remote_<DEVICE_IDENTIFIER>.plist` con keys
+   `public_key`/`private_key` (ed25519), `remote_unlock_host_key`,
+   `peer_alt_irk`. El host identifier es `generate_host_id()`
+   (determinístico del hostname del Mac).
+5. Se reformatea al formato que lee `rp_pairing_file_read` (idevice):
+   `public_key` (32B Data), `private_key` (32B Data), `identifier`
+   (String = host_id). Se copia al iPad con
+   `devicectl device copy to --domain-type appDataContainer
+   --domain-identifier com.chajinom.openjoy --source pairingFile.plist
+   --destination Library/StikJIT/pairingFile.plist`.
+6. Verificación: segundo handshake con `autopair=False` → pair-verify
+   OK (el iPad confía criptográficamente en el host). En el iPad la app
+   muestra "JIT disponible" ✅ y "Computadoras enlazadas" lista el Mac
+   por IP. En iOS 27 la ruta JIT resultante es **PPL** (SPTM/PPL).
+
+**Lo que NO funcionó** (iOS 27.2): `pymobiledevice3 remote pair` por
+Bonjour (mDNS crudo bloqueado por permiso Local Network), `remote
+pair-host` con anuncio `_remotepairing-pairable-host._tcp` vía `dns-sd`
+(el servicio se publicaba OK en el Mac pero el iPad nunca lo listó en
+Desarrollador → Computadoras enlazadas — ni con el VPN de OpenJoy
+apagado), y pair-setup directo TCP al servicio `_remotepairing._tcp`
+del iPad (conexión reseteada — solo acepta pair-verify de hosts ya
+conocidos). Requisito del método que sí funciona: el dispositivo debe
+estar previamente pareado con el Mac por Xcode/CoreDevice.
+
+### Solicitud de entitlement a Apple (2026-09-30)
+
+`com.apple.developer.kernel.allow-jit` **no es solicitable** desde
+Capability Requests para este App ID: la pestaña solo muestra las
+capabilities de browser EU-DMA ("Web Browser JIT Access" y
+"Web Browser JIT Write Allowlist" /
+`com.apple.developer.cs.jit-write-allowlist`).
+
+Se presentó solicitud manual por **developer.apple.com/contact →
+Other**:
+- **Case ID: 102981760180** (2026-09-30)
+- Argumento: performance/térmico/batería (~60% menos CPU con dynarec,
+  throttling eliminado), uso exclusivo MAP_JIT para cores propios, sin
+  código tercero, cumplimiento guideline 4.7.
+- **Expectativa honesta: baja** — Apple ha negado JIT a casi todos los
+  emuladores (UTM SE/Delta corren sin JIT en App Store; Provenance lo
+  retiró del build de App Store tras probarlo).
+
+**Si Apple aprueba:** agregar el entitlement a `ManicEmu.entitlements`
+y cablear el path nativo `JITAuthorizer` (iOS 26+) en StikJIT — hoy el
+código solo usa el túnel de debug.
+
+**Plan B vigente:** pairing-file-una-vez. Posible futuro: herramienta
+de escritorio "OpenJoy Pair" (wrapper de `pymobiledevice3`) que genere
+el plist automáticamente.
+
+**Alternativa de testing con JIT:** registrar UDIDs de testers (hasta
+100/año) en el portal y firmar dev builds. Cada dispositivo necesita su
+pairing file (método RSD remoto de arriba, o cable USB +
+`pymobiledevice3 lockdown save-pair-record`).
 
 ## 6. Performance: estado y hallazgos
 
@@ -159,7 +225,8 @@ git -C Dependencies/Libretro apply ../../patches/Libretro.patch
 
 ## 8. Pendientes conocidos
 
-- [ ] Solicitar `allow-jit` a Apple sobre `com.chajinom.openjoy` (Opción A)
+- [ ] Solicitud `allow-jit` a Apple — ENVIADA 2026-09-30 vía contact/Other,
+  **Case ID 102981760180** (ver §5). Pendiente respuesta de Apple.
 - [ ] Decidir si el build de TestFlight quita `JITEnabler.appex`/`OpenJoyTunnel.appex`
 - [ ] Crear record nuevo en App Store Connect para `com.chajinom.openjoy`
 - [ ] Registrar `msauth.com.chajinom.openjoy` en Azure (OneDrive login)
@@ -193,9 +260,9 @@ git -C Dependencies/Libretro apply ../../patches/Libretro.patch
 - Device de pruebas: iPhone 17 Pro Max, UDID `00008150-000622411E00C01C`,
   nombre "iOCS17" — instalar con `xcodebuild` + `devicectl`.
 - **iPad de Omar** (Air 5, `00008103-000148A81150801E`, iOS 27.2):
-  build 13 desplegado vía devicectl. Pairing file de StikJIT
-  **pendiente** — es por-dispositivo; falta generarlo (cable USB o
-  pairing remoto). Save de Omega Ruby inyectado manualmente desde el
+  build 13 desplegado vía devicectl. **JIT activo** — pairing file
+  generado e inyectado 2026-09-30 vía RSD remoto sin cable (ver §5);
+  la app muestra "JIT disponible" y ruta PPL. Save de Omega Ruby inyectado manualmente desde el
   iPhone vía `devicectl copy` →
   `Documents/3DS/sdmc/Nintendo 3DS/<id0>/<id1>/title/00040000/0011c400/data/00000001/main`.
 - **Sincronización de partidas:** `FilesSyncManager`/`Engine`/`Policy`
