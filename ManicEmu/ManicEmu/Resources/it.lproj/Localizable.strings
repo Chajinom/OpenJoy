@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -201,7 +201,7 @@
 "iCloudSyncConfilictSaveLocal" = "Mantieni locale";
 "SettingsNonMemberDesc" = "Sarai il protagonista di questa storia";
 "ThanksSupportDesc" = "Grazie per il supporto";
-"ThanksCommingDesc" = "Grazie per aver scelto Manic";
+"ThanksCommingDesc" = "Grazie per aver scelto OpenJoy";
 "PlayGameDesc" = "";
 "NoEmailSetting" = "Email non impostata";
 "SendEmailSuccess" = "Email inviata";
@@ -1059,7 +1059,7 @@ Se vuoi migliorare il tuo setup, PlayCase è l’abbinamento perfetto per questa
 "CoverScrapingStat" = "%@: %d aggiornati, %d ignorati, %d non riusciti";
 "FetchGamesFromARMSX2" = "Importa giochi da ARMSX2";
 "CPUEmulationMethod" = "Metodo emulazione CPU";
-"DolphinCPUDesc" = "Quando JIT non è disponibile, il core viene eseguito in modalità interprete.\nCached Interpreter: l’interprete ufficiale. È più accurato, ma più esigente in termini di prestazioni.\nManic Interpreter: l’interprete di OpenJoy. Ottimizzazioni aggressive lo rendono più veloce, ma può anche produrre più errori.";
+"DolphinCPUDesc" = "Quando JIT non è disponibile, il core viene eseguito in modalità interprete.\nCached Interpreter: l’interprete ufficiale. È più accurato, ma più esigente in termini di prestazioni.\nOpenJoy Interpreter: l’interprete di OpenJoy. Ottimizzazioni aggressive lo rendono più veloce, ma può anche produrre più errori.";
 
 "EnableJITSuccess" = "JIT abilitato con successo";
 "JitMethod" = "Metodo JIT";

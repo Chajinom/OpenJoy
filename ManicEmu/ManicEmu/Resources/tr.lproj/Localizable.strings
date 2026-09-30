@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1055,7 +1055,7 @@ Kurulumunuzu bir üst seviyeye taşımak istiyorsanız, PlayCase bu kaplama içi
 "CoverScrapingStat" = "%@: %d güncellendi, %d atlandı, %d başarısız";
 "FetchGamesFromARMSX2" = "ARMSX2’den Oyun İçe Aktar";
 "CPUEmulationMethod" = "CPU Öykünme Yöntemi";
-"DolphinCPUDesc" = "JIT kullanılamadığında çekirdek yorumlayıcı modunda çalışır.\nCached Interpreter: resmi yorumlayıcı. Daha doğru ama performans açısından daha ağırdır.\nManic Interpreter: OpenJoy’nun yorumlayıcısı. Agresif eniyilemeler onu daha hızlı kılar, ancak daha fazla hata da üretebilir.";
+"DolphinCPUDesc" = "JIT kullanılamadığında çekirdek yorumlayıcı modunda çalışır.\nCached Interpreter: resmi yorumlayıcı. Daha doğru ama performans açısından daha ağırdır.\nOpenJoy Interpreter: OpenJoy’nun yorumlayıcısı. Agresif eniyilemeler onu daha hızlı kılar, ancak daha fazla hata da üretebilir.";
 
 "EnableJITSuccess" = "JIT başarıyla etkinleştirildi";
 "JitMethod" = "JIT Yöntemi";

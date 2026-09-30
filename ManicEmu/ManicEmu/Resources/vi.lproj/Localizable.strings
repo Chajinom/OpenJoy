@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1049,7 +1049,7 @@ Nếu bạn muốn nâng cấp thiết lập của mình, PlayCase là sự kế
 "CoverScrapingStat" = "%@: đã cập nhật %d, đã bỏ qua %d, thất bại %d";
 "FetchGamesFromARMSX2" = "Nhập trò chơi từ ARMSX2";
 "CPUEmulationMethod" = "Phương pháp giả lập CPU";
-"DolphinCPUDesc" = "Khi không có JIT, lõi chạy ở chế độ thông dịch.\nCached Interpreter: thông dịch viên chính thức. Chính xác hơn nhưng đòi hỏi hiệu năng cao hơn.\nManic Interpreter: thông dịch viên của OpenJoy. Tối ưu mạnh nên nhanh hơn, nhưng cũng có thể sinh nhiều lỗi hơn.";
+"DolphinCPUDesc" = "Khi không có JIT, lõi chạy ở chế độ thông dịch.\nCached Interpreter: thông dịch viên chính thức. Chính xác hơn nhưng đòi hỏi hiệu năng cao hơn.\nOpenJoy Interpreter: thông dịch viên của OpenJoy. Tối ưu mạnh nên nhanh hơn, nhưng cũng có thể sinh nhiều lỗi hơn.";
 
 "EnableJITSuccess" = "Đã bật JIT thành công";
 "JitMethod" = "Phương thức JIT";

@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1061,7 +1061,7 @@ PlayCase 專注於製造高品質 iPhone 手機殼，設計時已充分考慮配
 "CoverScrapingStat" = "%@: 已更新 %d，已跳過 %d，失敗 %d";
 "FetchGamesFromARMSX2" = "從 ARMSX2 導入遊戲";
 "CPUEmulationMethod" = "CPU 模擬方法";
-"DolphinCPUDesc" = "在無 JIT 的環境中，核心以解釋器模式運行。\nCached Interpreter：官方解釋器，精確度更高，但對效能要求也更高。\nManic Interpreter：OpenJoy 的解釋器，採用更激進的優化，效率更高，但出錯也可能更多。";
+"DolphinCPUDesc" = "在無 JIT 的環境中，核心以解釋器模式運行。\nCached Interpreter：官方解釋器，精確度更高，但對效能要求也更高。\nOpenJoy Interpreter：OpenJoy 的解釋器，採用更激進的優化，效率更高，但出錯也可能更多。";
 
 "EnableJITSuccess" = "JIT 開啟成功";
 "JitMethod" = "JIT 方式";

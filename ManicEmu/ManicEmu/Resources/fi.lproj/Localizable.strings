@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1058,7 +1058,7 @@ Jos haluat parantaa kokoonpanoasi, PlayCase on täydellinen lisä tälle skinill
 "CoverScrapingStat" = "%@: %d päivitetty, %d ohitettu, %d epäonnistunut";
 "FetchGamesFromARMSX2" = "Tuo pelit ARMSX2:sta";
 "CPUEmulationMethod" = "CPU-emulointitapa";
-"DolphinCPUDesc" = "Kun JIT ei ole käytettävissä, ydin toimii tulkkimoodissa.\nCached Interpreter: virallinen tulkki. Se on tarkempi, mutta vaativampi suorituskyvylle.\nManic Interpreter: OpenJoy:n tulkki. Aggressiiviset optimoinnit tekevät siitä nopeamman, mutta se voi myös tuottaa enemmän virheitä.";
+"DolphinCPUDesc" = "Kun JIT ei ole käytettävissä, ydin toimii tulkkimoodissa.\nCached Interpreter: virallinen tulkki. Se on tarkempi, mutta vaativampi suorituskyvylle.\nOpenJoy Interpreter: OpenJoy:n tulkki. Aggressiiviset optimoinnit tekevät siitä nopeamman, mutta se voi myös tuottaa enemmän virheitä.";
 
 "EnableJITSuccess" = "JIT otettiin käyttöön";
 "JitMethod" = "JIT-menetelmä";

@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1058,7 +1058,7 @@
 "CoverScrapingStat" = "%@: %d ενημερώθηκαν, %d παραλείφθηκαν, %d απέτυχαν";
 "FetchGamesFromARMSX2" = "Εισαγωγή Παιχνιδιών από ARMSX2";
 "CPUEmulationMethod" = "Μέθοδος Εξομοίωσης CPU";
-"DolphinCPUDesc" = "Όταν το JIT δεν είναι διαθέσιμο, ο πυρήνας εκτελείται σε λειτουργία διερμηνέα.\nCached Interpreter: ο επίσημος διερμηνέας. Είναι πιο ακριβής, αλλά πιο απαιτητικός στην απόδοση.\nManic Interpreter: ο διερμηνέας του OpenJoy. Οι επιθετικές βελτιστοποιήσεις τον κάνουν ταχύτερο, αλλά μπορεί επίσης να παράγει περισσότερα σφάλματα.";
+"DolphinCPUDesc" = "Όταν το JIT δεν είναι διαθέσιμο, ο πυρήνας εκτελείται σε λειτουργία διερμηνέα.\nCached Interpreter: ο επίσημος διερμηνέας. Είναι πιο ακριβής, αλλά πιο απαιτητικός στην απόδοση.\nOpenJoy Interpreter: ο διερμηνέας του OpenJoy. Οι επιθετικές βελτιστοποιήσεις τον κάνουν ταχύτερο, αλλά μπορεί επίσης να παράγει περισσότερα σφάλματα.";
 
 "EnableJITSuccess" = "Το JIT Ενεργοποιήθηκε Επιτυχώς";
 "JitMethod" = "Μέθοδος JIT";

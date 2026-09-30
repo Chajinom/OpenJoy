@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1056,7 +1056,7 @@ Ha fejleszteni szeretnéd a beállításod, a PlayCase tökéletes kiegészítő
 "CoverScrapingStat" = "%@: %d frissítve, %d kihagyva, %d sikertelen";
 "FetchGamesFromARMSX2" = "Játékok importálása ARMSX2-ből";
 "CPUEmulationMethod" = "CPU-emulációs módszer";
-"DolphinCPUDesc" = "Ha a JIT nem érhető el, a mag interpreter módban fut.\nCached Interpreter: a hivatalos interpreter. Pontosabb, de nagyobb teljesítményigényű.\nManic Interpreter: a OpenJoy interpretere. Az agresszív optimalizálások gyorsabbá teszik, de több hibát is okozhat.";
+"DolphinCPUDesc" = "Ha a JIT nem érhető el, a mag interpreter módban fut.\nCached Interpreter: a hivatalos interpreter. Pontosabb, de nagyobb teljesítményigényű.\nOpenJoy Interpreter: a OpenJoy interpretere. Az agresszív optimalizálások gyorsabbá teszik, de több hibát is okozhat.";
 
 "EnableJITSuccess" = "A JIT sikeresen engedélyezve";
 "JitMethod" = "JIT-módszer";

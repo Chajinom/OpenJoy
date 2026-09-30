@@ -1,6 +1,6 @@
 /* 
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1079,7 +1079,7 @@
 "FetchGamesFromARMSX2" = "从 ARMSX2 导入游戏";
 
 "CPUEmulationMethod" = "CPU 仿真方法";
-"DolphinCPUDesc" = "在无 JIT 的环境中，核心以解释器模式运行。\nCached Interpreter：官方解释器，准确度更高，但对性能要求也更高。\nManic Interpreter：OpenJoy 的解释器，采用更激进的优化，效率更高，但出错也可能更多。";
+"DolphinCPUDesc" = "在无 JIT 的环境中，核心以解释器模式运行。\nCached Interpreter：官方解释器，准确度更高，但对性能要求也更高。\nOpenJoy Interpreter：OpenJoy 的解释器，采用更激进的优化，效率更高，但出错也可能更多。";
 
 "EnableJITSuccess" = "JIT 开启成功";
 "JitMethod" = "JIT 方式";

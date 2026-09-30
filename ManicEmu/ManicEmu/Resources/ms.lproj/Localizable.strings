@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1029,7 +1029,7 @@ Jika anda ingin meningkatkan persediaan anda, PlayCase adalah padanan sempurna u
 "CoverScrapingStat" = "%@: %d dikemas kini, %d dilangkau, %d gagal";
 "FetchGamesFromARMSX2" = "Import Permainan dari ARMSX2";
 "CPUEmulationMethod" = "Kaedah Emulasi CPU";
-"DolphinCPUDesc" = "Apabila JIT tidak tersedia, teras berjalan dalam mod interpreter.\nCached Interpreter: interpreter rasmi. Ia lebih tepat, tetapi lebih menuntut prestasi.\nManic Interpreter: interpreter OpenJoy. Pengoptimuman agresif menjadikannya lebih pantas, tetapi juga mungkin menghasilkan lebih banyak ralat.";
+"DolphinCPUDesc" = "Apabila JIT tidak tersedia, teras berjalan dalam mod interpreter.\nCached Interpreter: interpreter rasmi. Ia lebih tepat, tetapi lebih menuntut prestasi.\nOpenJoy Interpreter: interpreter OpenJoy. Pengoptimuman agresif menjadikannya lebih pantas, tetapi juga mungkin menghasilkan lebih banyak ralat.";
 
 "EnableJITSuccess" = "JIT berjaya didayakan";
 "JitMethod" = "Kaedah JIT";

@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1028,7 +1028,7 @@
 "CoverScrapingStat" = "%@: تم تحديث %d، تم تخطي %d، فشل %d";
 "FetchGamesFromARMSX2" = "استيراد الألعاب من ARMSX2";
 "CPUEmulationMethod" = "طريقة محاكاة CPU";
-"DolphinCPUDesc" = "عندما لا يتوفر JIT، تعمل النواة في وضع المفسّر.\nCached Interpreter: المفسّر الرسمي. وهو أكثر دقة، لكنه يتطلب أداءً أعلى.\nManic Interpreter: مفسّر OpenJoy. التحسينات الجريئة تجعله أسرع، لكنها قد تنتج المزيد من الأخطاء.";
+"DolphinCPUDesc" = "عندما لا يتوفر JIT، تعمل النواة في وضع المفسّر.\nCached Interpreter: المفسّر الرسمي. وهو أكثر دقة، لكنه يتطلب أداءً أعلى.\nOpenJoy Interpreter: مفسّر OpenJoy. التحسينات الجريئة تجعله أسرع، لكنها قد تنتج المزيد من الأخطاء.";
 
 "EnableJITSuccess" = "تم تمكين JIT بنجاح";
 "JitMethod" = "طريقة JIT";

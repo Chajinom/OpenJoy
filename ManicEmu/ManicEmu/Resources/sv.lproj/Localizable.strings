@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1049,7 +1049,7 @@ Om du vill höja din upplevelse är PlayCase en perfekt match för detta skin.";
 "CoverScrapingStat" = "%@: %d uppdaterade, %d överhoppade, %d misslyckade";
 "FetchGamesFromARMSX2" = "Importera spel från ARMSX2";
 "CPUEmulationMethod" = "CPU-emuleringsmetod";
-"DolphinCPUDesc" = "När JIT inte är tillgängligt körs kärnan i interpretertläge.\nCached Interpreter: den officiella interpreteraren. Den är mer exakt, men mer krävande för prestandan.\nManic Interpreter: OpenJoy:s interpreterare. Aggressiva optimeringar gör den snabbare, men kan också ge fler fel.";
+"DolphinCPUDesc" = "När JIT inte är tillgängligt körs kärnan i interpretertläge.\nCached Interpreter: den officiella interpreteraren. Den är mer exakt, men mer krävande för prestandan.\nOpenJoy Interpreter: OpenJoy:s interpreterare. Aggressiva optimeringar gör den snabbare, men kan också ge fler fel.";
 
 "EnableJITSuccess" = "JIT har aktiverats";
 "JitMethod" = "JIT-metod";

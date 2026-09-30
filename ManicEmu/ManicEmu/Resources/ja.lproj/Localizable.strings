@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1051,7 +1051,7 @@ PlayCaseは、アクセサリーやスキンとの互換性を考慮して作ら
 "CoverScrapingStat" = "%@: %d件更新、%d件スキップ、%d件失敗";
 "FetchGamesFromARMSX2" = "ARMSX2からゲームをインポート";
 "CPUEmulationMethod" = "CPUエミュレーション方式";
-"DolphinCPUDesc" = "JITが利用できない場合、コアはインタープリターモードで動作します。\nCached Interpreter: 公式のインタープリターです。より正確ですが、性能への負荷も大きくなります。\nManic Interpreter: OpenJoy のインタープリターです。積極的な最適化により高速ですが、エラーも増えやすい場合があります。";
+"DolphinCPUDesc" = "JITが利用できない場合、コアはインタープリターモードで動作します。\nCached Interpreter: 公式のインタープリターです。より正確ですが、性能への負荷も大きくなります。\nOpenJoy Interpreter: OpenJoy のインタープリターです。積極的な最適化により高速ですが、エラーも増えやすい場合があります。";
 
 "EnableJITSuccess" = "JITを有効化しました";
 "JitMethod" = "JIT方式";

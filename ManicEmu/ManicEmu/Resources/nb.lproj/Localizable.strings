@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1047,7 +1047,7 @@ Hvis du vil forbedre oppsettet ditt, er PlayCase et perfekt tilbehør til dette 
 "CoverScrapingStat" = "%@: %d oppdatert, %d hoppet over, %d mislyktes";
 "FetchGamesFromARMSX2" = "Importer spill fra ARMSX2";
 "CPUEmulationMethod" = "CPU-emuleringsmetode";
-"DolphinCPUDesc" = "Når JIT ikke er tilgjengelig, kjører kjernen i interpretertmodus.\nCached Interpreter: den offisielle interpreteren. Den er mer nøyaktig, men mer krevende for ytelsen.\nManic Interpreter: OpenJoys interpreter. Aggressive optimaliseringer gjør den raskere, men kan også gi flere feil.";
+"DolphinCPUDesc" = "Når JIT ikke er tilgjengelig, kjører kjernen i interpretertmodus.\nCached Interpreter: den offisielle interpreteren. Den er mer nøyaktig, men mer krevende for ytelsen.\nOpenJoy Interpreter: OpenJoys interpreter. Aggressive optimaliseringer gjør den raskere, men kan også gi flere feil.";
 
 "EnableJITSuccess" = "JIT ble aktivert";
 "JitMethod" = "JIT-metode";

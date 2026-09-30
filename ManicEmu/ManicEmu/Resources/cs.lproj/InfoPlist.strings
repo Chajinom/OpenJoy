@@ -1,9 +1,9 @@
 /* 
   InfoPlist.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
-  Copyright © 2024 Manic EMU. All rights reserved.
+  Copyright © 2024 OpenJoy. All rights reserved.
 */
 
 "CFBundleDisplayName" = "OpenJoy";
@@ -11,7 +11,7 @@
 //Permission
 "NSPhotoLibraryAddUsageDescription" = "Povolení přístupu umožňuje ukládat screenshoty her do alba a vybírat obrázky z alba jako herní obaly.";
 "NSPhotoLibraryUsageDescription" = "Povolení přístupu umožňuje ukládat screenshoty her do alba a vybírat obrázky z alba jako herní obaly.";
-"NSMicrophoneUsageDescription" = "Aby některé hry pro DS fungovaly správně, je třeba udělit aplikaci Manic EMU přístup k mikrofonu!";
-"NSCameraUsageDescription" = "Pro pořizování herních obalů je třeba povolit přístup k fotoaparátu pro Manic EMU!";
+"NSMicrophoneUsageDescription" = "Aby některé hry pro DS fungovaly správně, je třeba udělit aplikaci OpenJoy přístup k mikrofonu!";
+"NSCameraUsageDescription" = "Pro pořizování herních obalů je třeba povolit přístup k fotoaparátu pro OpenJoy!";
 
-"NSLocalNetworkUsageDescription" = "Manic EMU potřebuje přístup k vaší místní síti, aby mohl vyhledávat a připojovat se k jiným zařízením pro online hraní.";
+"NSLocalNetworkUsageDescription" = "OpenJoy potřebuje přístup k vaší místní síti, aby mohl vyhledávat a připojovat se k jiným zařízením pro online hraní.";

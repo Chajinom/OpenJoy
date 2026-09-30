@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1085,7 +1085,7 @@ Press the controller button to complete mapping...";
 "FetchGamesFromARMSX2" = "Import Games from ARMSX2";
 
 "CPUEmulationMethod" = "CPU Emulation Method";
-"DolphinCPUDesc" = "When JIT is unavailable, the core runs in interpreter mode.\nCached Interpreter: the official interpreter. It is more accurate, but more demanding on performance.\nManic Interpreter: OpenJoy's interpreter. Aggressive optimizations make it faster, but it may also produce more errors.";
+"DolphinCPUDesc" = "When JIT is unavailable, the core runs in interpreter mode.\nCached Interpreter: the official interpreter. It is more accurate, but more demanding on performance.\nOpenJoy Interpreter: OpenJoy's interpreter. Aggressive optimizations make it faster, but it may also produce more errors.";
 
 "JitMethod" = "JIT Method";
 "JitMethodExternalDebugger" = "External Debugger";

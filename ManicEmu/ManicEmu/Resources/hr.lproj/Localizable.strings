@@ -1,6 +1,6 @@
 /*
   Localizable.strings
-  ManicEmu
+  OpenJoy
 
   Created by Aoshuang Lee on 2024/12/25.
   Copyright © 2024 OpenJoy. All rights reserved.
@@ -1055,7 +1055,7 @@ Ako želite unaprijediti svoju postavu, PlayCase je savršen dodatak ovom skinu.
 "CoverScrapingStat" = "%@: ažurirano %d, preskočeno %d, neuspješno %d";
 "FetchGamesFromARMSX2" = "Uvezi igre iz ARMSX2";
 "CPUEmulationMethod" = "Metoda emulacije CPU-a";
-"DolphinCPUDesc" = "Kad JIT nije dostupan, jezgra radi u načinu interpretera.\nCached Interpreter: službeni interpreter. Precizniji je, ali zahtjevniji za performanse.\nManic Interpreter: interpreter OpenJoy. Agresivne optimizacije čine ga bržim, ali može i proizvesti više pogrešaka.";
+"DolphinCPUDesc" = "Kad JIT nije dostupan, jezgra radi u načinu interpretera.\nCached Interpreter: službeni interpreter. Precizniji je, ali zahtjevniji za performanse.\nOpenJoy Interpreter: interpreter OpenJoy. Agresivne optimizacije čine ga bržim, ali može i proizvesti više pogrešaka.";
 
 "EnableJITSuccess" = "JIT je uspješno omogućen";
 "JitMethod" = "Metoda JIT";
