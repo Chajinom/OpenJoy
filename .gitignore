@@ -6,3 +6,4 @@ xcuserdata/
 *.xcuserstate
 # Generado por el build phase "Gen System.core" a partir de System.core/
 ManicEmu/ManicEmu/Resources/System.core
+.wavespeed_key
