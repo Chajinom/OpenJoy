@@ -158,7 +158,14 @@ git -C Dependencies/Libretro apply ../../patches/Libretro.patch
 - [ ] Crear record nuevo en App Store Connect para `com.chajinom.openjoy`
 - [ ] Registrar `msauth.com.chajinom.openjoy` en Azure (OneDrive login)
 - [ ] Reimportar el ROM grande de Omega Ruby (2GB) por el web uploader de la app
-- [ ] Reemplazar arte de iconos alternativos + skins de gamepad (MANIC EMU→OpenJoy)
+- [x] ~~Skins de gamepad~~ — HECHO 2026-09-30: 205 logos "MANIC EMU"
+  removidos de JPEGs embebidos en PDFs de 37 skins (inpaint por
+  interpolación + rebuild de PDF/xref); info.json de 70 skins y 14
+  `.skininfo` renombrados a OpenJoy. FLEX skins no tenían logo.
+  Pipeline en /tmp/skin_inspect (scan.json/final_jobs.json) si hay que
+  re-correr. Decisión: arte limpio sin marca (no se estampa OPENJOY).
+- [ ] Reemplazar arte de iconos alternativos (Halloween/Xmas/Retro/etc.
+  aún con logo "M" viejo — requiere arte nuevo, no automatizable)
 - [ ] Borrar la app vieja `com.chajinom.manicemu` del iPhone cuando sea seguro
 - [ ] Considerar cache persistente de bloques dynarmic
 
