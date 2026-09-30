@@ -170,8 +170,15 @@ git -C Dependencies/Libretro apply ../../patches/Libretro.patch
   Eliminado en `f706739`: 204 PDFs en 34 skins FLEX, xref reconstruido,
   `/Length` indirecto actualizado. Pipeline: /tmp/flex_dewatermark2.py.
   Decisión: arte limpio sin marca (no se estampa OPENJOY).
-- [ ] Reemplazar arte de iconos alternativos (Halloween/Xmas/Retro/etc.
-  aún con logo "M" viejo — requiere arte nuevo, no automatizable)
+- [x] ~~Iconos alternativos~~ — HECHO 2026-09-30 en `a08f213`: el
+  usuario exportó el fénix OpenJoy nuevo (`openjy_icon Exports/` estilo
+  Icon Composer). AppIcon principal actualizado (Default/Dark/Tinted/
+  Clear). Los 12 alternativos se regeneraron con **Seedream v5.0 Pro
+  Edit vía WaveSpeed** (`api.wavespeed.ai/api/v3/bytedance/
+  seedream-v5.0-pro/edit`, ~$0.04/gen, key en `.wavespeed_key` —
+  gitignored) usando el icono default como referencia img2img.
+  Previews `AppIcons/appicon_*.imageset` actualizados (ojo: retro/
+  color/dark usan .jpg). `icon_corner` del LaunchScreen también.
 - [ ] Borrar la app vieja `com.chajinom.manicemu` del iPhone cuando sea seguro
 - [ ] Considerar cache persistente de bloques dynarmic
 
