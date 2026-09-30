@@ -1,5 +1,5 @@
 {
-  "originHash" : "6e79f92b1fc5639e7e17b0c70a028bf0b88c5c1bce5a0161b08ced2f55f2aefa",
+  "originHash" : "7d450d38db3fb3db2d6f7c173d9dcb4337ea42267bc1803622b31a90c66ef8d9",
   "pins" : [
     {
       "identity" : "attributedstring",
@@ -394,6 +394,15 @@
       "state" : {
         "branch" : "manicemu",
         "revision" : "51524f01d0a84c51fe09ab5808830e2f39093d57"
+      }
+    },
+    {
+      "identity" : "realm-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Daiuno/realm-swift.git",
+      "state" : {
+        "branch" : "manicemu",
+        "revision" : "e54251d0167a950de1f3747bc547930b8e9cdd04"
       }
     },
     {
