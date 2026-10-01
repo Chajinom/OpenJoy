@@ -34,7 +34,7 @@ private func hasTXMSilicon() -> Bool {
           let major = Int(digits[..<comma]) else {
         return false
     }
-    return major >= 14
+    return major >= 13
 }
 
 enum JITMemoryPath {

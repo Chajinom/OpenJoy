@@ -1,0 +1,49 @@
+From 92e558b79199a6b5a248f304cf3c541545cac2ec Mon Sep 17 00:00:00 2001
+From: ChajinOm <Chajinom@gmail.com>
+Date: Thu, 1 Oct 2026 10:01:21 -0500
+Subject: [PATCH] Gate TXM detection by silicon generation
+
+iOS 27 exposes a TXM key in the IORegistry memory-map on older chips
+(iPad13,16 / M1). Trusting it sent the JIT enabler down the universal.js
+path on hardware without TXM, spinning the debugger attach forever.
+Devices below iPhone13/iPad13 now report .absent up front.
+---
+ Sources/ProcessInfo+TXM.swift | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/Sources/ProcessInfo+TXM.swift b/Sources/ProcessInfo+TXM.swift
+index ebf3dc7..bc1c8ff 100644
+--- a/Sources/ProcessInfo+TXM.swift
++++ b/Sources/ProcessInfo+TXM.swift
+@@ -24,7 +24,28 @@ enum TXMPresence {
+ }
+ 
+ extension ProcessInfo {
++    /// TXM exists only on iPhone14,*/iPad14,* and newer. On iOS 27+ the
++    /// memory-map node can list a "TXM" key even on older silicon (e.g.
++    /// iPad13,16 / M1), which would wrongly select the universal.js script
++    /// path and leave the debugged process spinning in the attach loop.
++    private static var hasTXMSilicon: Bool {
++        var sysinfo = utsname()
++        uname(&sysinfo)
++        let machine = withUnsafePointer(to: &sysinfo.machine) {
++            $0.withMemoryRebound(to: CChar.self, capacity: 1) { String(cString: $0) }
++        }
++        let digits: Substring
++        if machine.hasPrefix("iPhone") { digits = machine.dropFirst(6) }
++        else if machine.hasPrefix("iPad") { digits = machine.dropFirst(4) }
++        else { return true }
++        guard let comma = digits.firstIndex(of: ","),
++              let major = Int(digits[..<comma]) else { return true }
++        return major >= 13
++    }
++
+     var txmPresence: TXMPresence {
++        guard Self.hasTXMSilicon else { return .absent }
++
+         let memoryMap = IORegistryEntryFromPath(kIOMainPortDefault, "IODeviceTree:/chosen/memory-map")
+         guard memoryMap != 0 else { return .unknown }
+ 
+-- 
+2.54.0 (Apple Git-157)
+
