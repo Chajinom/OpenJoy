@@ -36,13 +36,13 @@ enum ASIcon {
                            withConfiguration: configs)
             
         case .symbolImage(let symbolImage, weight: let weight, let colors, _, _):
-            let symbolImage = symbolImage ?? R.image.logo_iconSymbols() ?? UIImage(systemSymbol: .photo)
+            let symbolImage = symbolImage ?? R.image.phoenix_icon() ?? UIImage(systemSymbol: .photo)
             let configs = Self.imageConfig(size: size, weight: weight, colors: colors)
             let symbolImageWithConfigs = symbolImage.applyingSymbolConfiguration(configs)
             return symbolImageWithConfigs ?? symbolImage
             
         case .image(let image, let color, _):
-            let image = image ?? R.image.logo_iconSymbols() ?? UIImage(systemSymbol: .photo)
+            let image = image ?? R.image.phoenix_icon() ?? UIImage(systemSymbol: .photo)
             var scaledImage: UIImage? = nil
             let imageSize = image.size
             if imageSize.width > imageSize.height {

@@ -1442,7 +1442,7 @@ class Game: Object, ObjectUpdatable {
                   let url = URL(string: urlString) {
             icon = .imageUrl(url, cornerStyle: .radius(R.Size.CornerRadiusMicro))
         } else {
-            icon = .symbolImage(R.image.logo_iconSymbols(), cornerStyle: .radius(R.Size.CornerRadiusMicro))
+            icon = .symbolImage(R.image.phoenix_icon(), cornerStyle: .radius(R.Size.CornerRadiusMicro))
         }
         return icon
     }

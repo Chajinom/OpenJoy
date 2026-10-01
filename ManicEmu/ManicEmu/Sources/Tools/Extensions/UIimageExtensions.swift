@@ -118,7 +118,7 @@ extension UIImage {
     static var placeHolderImageCaches = [String: UIImage]()
     static func placeHolder(preferenceSize: CGSize? = nil,
                             color: UIColor? = nil) -> UIImage {
-        let logoImage = R.image.logo_iconSymbols() ?? UIImage(systemSymbol: .photo)
+        let logoImage = R.image.phoenix_icon() ?? UIImage(systemSymbol: .photo)
         let contentSize = preferenceSize ?? CGSize(100)
         let fontSize = contentSize.minDimension*0.6
         

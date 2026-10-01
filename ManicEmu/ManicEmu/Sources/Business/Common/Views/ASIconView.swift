@@ -152,13 +152,13 @@ class ASIconView: BaseView {
             applySymbolAppearance(weight: weight, colors: colors)
             
         case .symbolImage(let symbolImage, let weight, let colors, _, _):
-            let symbolImage = symbolImage ?? R.image.logo_iconSymbols() ?? UIImage(systemSymbol: .photo)
+            let symbolImage = symbolImage ?? R.image.phoenix_icon() ?? UIImage(systemSymbol: .photo)
             defaultContentSize = symbolImage.size
             imageView.image = symbolImage
             applySymbolAppearance(weight: weight, colors: colors)
             
         case .image(let image, let color, _):
-            let image = image ?? R.image.logo_iconSymbols() ?? UIImage(systemSymbol: .photo)
+            let image = image ?? R.image.phoenix_icon() ?? UIImage(systemSymbol: .photo)
             imageView.preferredSymbolConfiguration = nil
             imageView.contentMode = .scaleAspectFill
             defaultContentSize = image.size

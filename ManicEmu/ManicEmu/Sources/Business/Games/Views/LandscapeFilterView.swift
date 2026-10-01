@@ -9,7 +9,7 @@
 class LandscapeFilterView: UIVisualEffectView {
     private lazy var defaultView: UIView = {
         let view = UIView()
-        let logoView = ASIconView(.symbolImage(R.image.logo_iconSymbols(),
+        let logoView = ASIconView(.symbolImage(R.image.phoenix_icon(),
                                                colors: [R.Color.LabelPrimary.forceStyle(.dark)],
                                                cornerStyle: .radius(R.Size.IconSizeMedium.height/2)))
         logoView.backgroundColor = R.Color.Main
