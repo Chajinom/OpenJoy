@@ -36,26 +36,22 @@ class PlayViewController: GameViewController {
     
     //每分钟执行一次
     private lazy var repeatTimer: Schedule.Task = {
-        if let task = TaskCenter.default.tasks(forTag: String(describing: Self.self)).first {
-            return task
-        } else {
-            let task = Plan.every(R.Numbers.AutoSaveGameDuration.seconds).do(queue: .global()) { [weak self] in
-                guard let self = self else { return }
-                //每分钟记录一次游戏时间
-                self.calculatePlayTime()
-                //每分钟保存一次存档
-                DispatchQueue.main.async { [weak self] in
-                    guard let self,
-                            !self.manicGame.isCitra3DS,
-                            !self.manicGame.isAzahar3DS,
-                            Settings.defalut.autoSaveState else { return }
-                    self.saveState(type: .autoSaveState)
-                }
+        Plan.every(R.Numbers.AutoSaveGameDuration.seconds).do(queue: .global()) { [weak self] in
+            guard let self = self else { return }
+            //每分钟记录一次游戏时间
+            self.calculatePlayTime()
+            //每分钟保存一次存档
+            DispatchQueue.main.async { [weak self] in
+                guard let self,
+                        !self.manicGame.isCitra3DS,
+                        !self.manicGame.isAzahar3DS,
+                        Settings.defalut.autoSaveState else { return }
+                self.saveState(type: .autoSaveState)
             }
-            TaskCenter.default.addTag(String(describing: Self.self), to: task)
-            return task
         }
     }()
+    ///时间点锚，用于累计真实游玩时长
+    private var playTimeAnchor: Date? = nil
     //默认皮肤控制玩家1
     static var skinControllerPlayerIndex = 0 {
         didSet {
@@ -441,12 +437,17 @@ class PlayViewController: GameViewController {
         notificationTokens.append(center.addObserver(forName: UIScene.willDeactivateNotification, object: nil, queue: .main) { [weak self] notification in
             //进入后台
             guard let self = self else { return }
+            self.calculatePlayTime()
+            self.playTimeAnchor = nil
+            self.repeatTimer.suspend()
             self.pauseEmulationIfNeed()
         })
         notificationTokens.append(center.addObserver(forName: UIScene.didActivateNotification, object: nil, queue: .main) { [weak self] notification in
             //从后台回到前台
             self?.setNeedsUpdateOfScreenEdgesDeferringSystemGestures()
             guard let self = self else { return }
+            self.playTimeAnchor = Date()
+            self.repeatTimer.resume()
             if self.gameViewControllerShouldResume(self) {
                 self.resumeEmulationAndHandleAudio()
             }
@@ -869,6 +870,7 @@ class PlayViewController: GameViewController {
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        calculatePlayTime()
         repeatTimer.suspend()
         //清理AirPlay画面
         if let airPlayViewController = ExternalSceneDelegate.airPlayViewController, let airPlayGameView = airPlayViewController.libretroView {
@@ -1070,10 +1072,13 @@ extension PlayViewController {
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
             if let latestPlayDate =  manicGame.latestPlayDate {
+                let now = Date()
+                let anchor = self.playTimeAnchor ?? latestPlayDate
                 Game.change { realm in
-                    self.manicGame.latestPlayDuration = Date().timeIntervalSince1970ms - latestPlayDate.timeIntervalSince1970ms
-                    self.manicGame.totalPlayDuration += Double(R.Numbers.AutoSaveGameDuration*1000)
+                    self.manicGame.latestPlayDuration = now.timeIntervalSince1970ms - latestPlayDate.timeIntervalSince1970ms
+                    self.manicGame.totalPlayDuration += max(0, now.timeIntervalSince1970ms - anchor.timeIntervalSince1970ms)
                 }
+                self.playTimeAnchor = now
                 Log.debug("记录游戏时间")
             }
         }

@@ -8,19 +8,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 class ImportFooterCollectionReusableView: UICollectionReusableView {
-    var channelButton: UIView = {
-        let view = UIView()
-        if #available(iOS 26.0, tvOS 26.0, *) {
-            view.makeGlass()
-            view.isFocusable = true
-        } else {
-            view.enablePressEffect = true
-            view.backgroundColor = R.Color.BackgroundSecondary
-        }
-        view.layerCornerRadius = 15
-        return view
-    }()
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
@@ -72,25 +59,8 @@ class ImportFooterCollectionReusableView: UICollectionReusableView {
             make.leading.trailing.equalTo(containerView).inset(R.Size.ContentSpaceLarge)
             make.height.equalTo(16)
             make.top.equalTo(containerView.snp.bottom).offset(R.Size.ContentSpaceLarge)
+            make.bottom.equalToSuperview().inset(R.Size.ContentSpaceLarge)
         }
-        
-        addSubview(channelButton)
-        channelButton.snp.makeConstraints { make in
-            make.centerX.equalToSuperview()
-            make.height.equalTo(R.Size.ItemHeightMicro)
-            make.bottom.equalToSuperview()
-        }
-        let channelLinkLabel = UILabel()
-        channelLinkLabel.textAlignment = .center
-        channelLinkLabel.adjustsFontSizeToFitWidth = true
-        channelButton.addSubview(channelLinkLabel)
-        channelLinkLabel.snp.makeConstraints { make in
-            make.leading.trailing.equalToSuperview().inset(R.Size.ContentSpaceMedium)
-            make.centerY.equalToSuperview()
-        }
-        let channelName = Locale.prefersCN ? R.string.localizable.qqChannelName() : "Discord"
-        let matt2 = NSMutableAttributedString(string: R.string.localizable.importChannelTips(" \(channelName) "), attributes: [.font: R.Font.Caption(), .foregroundColor: R.Color.LabelPrimary])
-        channelLinkLabel.attributedText = matt2.applying(attributes: [.foregroundColor: R.Color.Purple], toOccurrencesOf: channelName)
     }
     
     required init?(coder: NSCoder) {

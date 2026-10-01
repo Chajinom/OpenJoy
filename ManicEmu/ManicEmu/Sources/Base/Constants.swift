@@ -599,7 +599,7 @@ extension _R {
     }
     
     struct _Strings {
-        static let SupportEmail = "support@manicemu.site"
+        static let SupportEmail = "chajinom@outlook.com"
         static let MemberKeyChainKey = "MemberKeyChainKey"
         static let OAuthCallbackHost = "manicemu-oauth"
         static let OAuthGoogleDriveCallbackHost = "com.googleusercontent.apps.177622908853-bkjvno7a5v14obn3rn70s264afrll6p7"
@@ -1175,23 +1175,19 @@ extension _R {
     }
     
     struct _URLs {
-#if DEBUG
-        static let ManicEMU = "http://10.10.10.2:4321/"
-#else
-        static let ManicEMU = "https://manicemu.site/"
-#endif
+        static let ManicEMU = "https://chasanlabs.com/"
         static let ManicHome = URL(string: ManicEMU)!
-        static let AppReview = URL(string: "itms-apps://itunes.apple.com/app/id6743335790?action=write-review")!
-        static let AppStoreUrl = URL(string: "https://apps.apple.com/app/id6743335790")!
-        static let TermsOfUse = URL(string: ManicEMU + "terms-of-use")!
-        static let PrivacyPolicy = URL(string: ManicEMU + "privacy-policy")!
-        static let PaymentTerms = URL(string: ManicEMU + "Payment-Terms")!
-        static let FAQ = URL(string: ManicEMU + "guides/faq")!
-        static let GameImportGuide = URL(string: ManicEMU + "guides/import")!
-        static let SkinUsageGuide = URL(string: ManicEMU + "guides/skins")!
-        static let ControllerUsageGuide = URL(string: ManicEMU + "guides/controllers")!
-        static let CheatCodesGuide = URL(string: ManicEMU + "guides/cheats")!
-        static let AirPlayUsageGuide = URL(string: ManicEMU + "guides/airplay")!
+        static let AppReview = URL(string: ManicEMU)!
+        static let AppStoreUrl = URL(string: ManicEMU)!
+        static let TermsOfUse = URL(string: ManicEMU + "apps/capibarago")!
+        static let PrivacyPolicy = URL(string: ManicEMU + "apps/capibarago/privacy")!
+        static let PaymentTerms = URL(string: ManicEMU + "apps/capibarago")!
+        static let FAQ = URL(string: ManicEMU + "FAQ")!
+        static let GameImportGuide = URL(string: ManicEMU + "support")!
+        static let SkinUsageGuide = URL(string: ManicEMU)!
+        static let ControllerUsageGuide = URL(string: ManicEMU)!
+        static let CheatCodesGuide = URL(string: ManicEMU)!
+        static let AirPlayUsageGuide = URL(string: ManicEMU)!
         static func manufacturer(_ manufacturer: Manufacturer) -> URL {
             return URL(string: ManicEMU + "Manufacturer-" + manufacturer.title)!
         }
@@ -1245,10 +1241,7 @@ extension _R {
             return URL(string: ManicEMU + "History-" + gameTypeName)!
         }
         static let WFC = URL(string: "https://cdn.altstore.io/file/deltaemulator/delta/wfc-servers.json")!
-#if SIDE_LOAD
-        static let Donate = URL(string: "https://ko-fi.com/maftymanicemu")!
-#endif
-        static let AboutUS = URL(string: ManicEMU + "About-US")!
+        static let AboutUS = URL(string: ManicEMU)!
         static let RetroSignUp = URL(string: "https://retroachievements.org/createaccount.php")!
         static func RetroProfile(username: String) -> URL {
             return URL(string: "https://retroachievements.org/user/\(username)")!

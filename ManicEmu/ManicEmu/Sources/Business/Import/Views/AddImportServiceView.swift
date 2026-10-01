@@ -62,8 +62,6 @@ class AddImportServiceView: BaseView {
         services.append(ImportService.genService(type: .googledrive))
         services.append(ImportService.genService(type: .dropbox))
         services.append(ImportService.genService(type: .onedrive))
-        services.append(ImportService.genService(type: .baiduyun))
-        services.append(ImportService.genService(type: .aliyun))
         return services
     }()
     

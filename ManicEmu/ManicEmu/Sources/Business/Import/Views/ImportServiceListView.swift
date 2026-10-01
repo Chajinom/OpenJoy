@@ -191,7 +191,7 @@ class ImportServiceListView: BaseView {
     
     private func updateServices(objects: Results<ImportService>) {
         services.removeSubrange(4...)
-        services.append(contentsOf: objects.map({ $0 }))
+        services.append(contentsOf: objects.filter({ $0.type != .baiduyun && $0.type != .aliyun }))
         collectionView.reloadSections([1])
     }
     
@@ -274,21 +274,6 @@ extension ImportServiceListView: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
         let footer = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withClass: ImportFooterCollectionReusableView.self, for: indexPath)
-        footer.channelButton.addTapGesture { gesture in
-            if Locale.prefersCN {
-                UIApplication.shared.open(R.URLs.JoinQQ)
-            } else {
-                UIApplication.shared.open(R.URLs.JoinDiscord)
-            }
-        }
-        footer.channelButton.onFocusConfirm = {
-            if Locale.prefersCN {
-                UIApplication.shared.open(R.URLs.JoinQQ)
-            } else {
-                UIApplication.shared.open(R.URLs.JoinDiscord)
-            }
-            return true
-        }
         return footer
     }
 }
