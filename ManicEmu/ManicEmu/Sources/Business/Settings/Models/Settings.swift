@@ -46,11 +46,6 @@ class Settings: Object, ObjectUpdatable {
     @available(*, deprecated)
     @Persisted var displayGamesFunctionCount: Int = R.Numbers.GameFunctionButtonCount
     ///iCloud同步 只会在本地进行存储，意味着一个新设备安装的时候 默认都是false
-#if SIDE_LOAD
-    var iCloudSyncEnable: Bool = false
-    /// UserDefaults only; safe from any thread. Do not read `Settings.defalut` off its Realm thread.
-    static var iCloudSyncEnableValue: Bool { false }
-#else
     var iCloudSyncEnable: Bool {
         set {
             UserDefaults.standard.set(newValue, forKey: "iCloudSyncEnable")
@@ -71,7 +66,6 @@ class Settings: Object, ObjectUpdatable {
     static var iCloudSyncEnableValue: Bool {
         UserDefaults.standard.bool(forKey: "iCloudSyncEnable")
     }
-#endif
     ///3DS模式 默认兼容模式
     @Persisted var threeDSMode: ThreeDSMode = .compatibility
     ///连上手柄时 是否自动全屏

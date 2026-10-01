@@ -133,38 +133,29 @@ enum FilesSyncPolicy {
     
     /// iCloud Drive file sync is on and the user can use it.
     static var isDriveSyncAvailable: Bool {
-#if SIDE_LOAD
-        return false
-#else
         return Settings.iCloudSyncEnableValue && PurchaseManager.isMember
-#endif
     }
     
     static func isPlatformROMSyncEnabled(_ gameType: GameType) -> Bool {
-#if SIDE_LOAD
-        return false
-#else
         if gameType == .unknown || gameType == .notSupport { return false }
         if gameType == .symbian { return true }
         let key = gameType.localizedShortName
+        // OpenJoy: ROM sync is opt-in per platform — saves/states/settings sync by
+        // default, multi-GB ROMs only when the user enables them in iCloud settings.
         guard let raw = threadLocalSettings()?.getExtra(key: ExtraKey.iCloudSyncROMPlatforms.rawValue) else {
-            return true
+            return false
         }
         if let dict = raw as? [String: Bool] {
-            return dict[key] ?? true
+            return dict[key] ?? false
         }
         if let dict = raw as? [String: Any] {
             if let value = dict[key] as? Bool { return value }
             if let number = dict[key] as? NSNumber { return number.boolValue }
         }
-        return true
-#endif
+        return false
     }
     
     static func setPlatformROMSyncEnabled(_ gameType: GameType, enabled: Bool) {
-#if SIDE_LOAD
-        return
-#else
         guard let settings = threadLocalSettings() else { return }
         var map: [String: Bool] = [:]
         if let raw = settings.getExtra(key: ExtraKey.iCloudSyncROMPlatforms.rawValue) as? [String: Bool] {
@@ -180,13 +171,9 @@ enum FilesSyncPolicy {
         }
         map[gameType.localizedShortName] = enabled
         settings.updateExtra(key: ExtraKey.iCloudSyncROMPlatforms.rawValue, value: map)
-#endif
     }
     
     static func shouldSyncROM(_ game: Game) -> Bool {
-#if SIDE_LOAD
-        return false
-#else
         if game.gameType == .unknown || game.gameType == .notSupport { return false }
         if game.isUrlGame { return false }
         if game.gameType == .symbian { return true }
@@ -195,7 +182,6 @@ enum FilesSyncPolicy {
             return explicit
         }
         return isPlatformROMSyncEnabled(game.gameType)
-#endif
     }
     
     static func explicitROMSyncFlag(_ game: Game) -> Bool? {
@@ -228,9 +214,6 @@ enum FilesSyncPolicy {
     /// Opens Realm on the calling thread and copies ROM paths into a value type.
     static func romExclusionSnapshot() -> FilesSyncROMExclusion {
         var snapshot = FilesSyncROMExclusion()
-#if SIDE_LOAD
-        return snapshot
-#else
         let games = Database.realm.objects(Game.self).where { !$0.isDeleted }
         for game in games {
             collectROMPaths(game: game, files: &snapshot.romFiles, prefixes: &snapshot.romPrefixes)
@@ -239,7 +222,6 @@ enum FilesSyncPolicy {
         }
         Log.debug("[iCloud Sync] ROM exclusion snapshot games=\(games.count) files=\(snapshot.files.count) prefixes=\(snapshot.prefixes.count) romFiles=\(snapshot.romFiles.count) romPrefixes=\(snapshot.romPrefixes.count)")
         return snapshot
-#endif
     }
     
     // MARK: - ROM Transfer Limits
@@ -258,45 +240,29 @@ enum FilesSyncPolicy {
     /// Transfer ROM payloads only on unmetered networks. Off by default so ROM sync
     /// works out of the box; saves and other small data ignore this entirely.
     static var isROMWiFiOnly: Bool {
-#if SIDE_LOAD
-        return false
-#else
         guard let raw = threadLocalSettings()?.getExtra(key: ExtraKey.iCloudSyncROMWiFiOnly.rawValue) else {
             return false
         }
         if let flag = raw as? Bool { return flag }
         if let number = raw as? NSNumber { return number.boolValue }
         return false
-#endif
     }
     
     static func setROMWiFiOnly(_ enabled: Bool) {
-#if SIDE_LOAD
-        return
-#else
         threadLocalSettings()?.updateExtra(key: ExtraKey.iCloudSyncROMWiFiOnly.rawValue, value: enabled)
-#endif
     }
     
     /// Largest ROM allowed to reach iCloud Drive, in bytes. 0 means no limit.
     static var romSizeLimit: Int64 {
-#if SIDE_LOAD
-        return 0
-#else
         guard let raw = threadLocalSettings()?.getExtra(key: ExtraKey.iCloudSyncROMSizeLimit.rawValue) else {
             return defaultROMSizeLimit
         }
         return extraInt64(raw) ?? defaultROMSizeLimit
-#endif
     }
     
     static func setROMSizeLimit(_ bytes: Int64) {
-#if SIDE_LOAD
-        return
-#else
         // Persist as NSNumber so JSON 0 (No Limit) does not disappear or become a Bool.
         threadLocalSettings()?.updateExtra(key: ExtraKey.iCloudSyncROMSizeLimit.rawValue, value: NSNumber(value: bytes))
-#endif
     }
     
     /// JSON extras type-erase numbers. NSNumber 0 also bridges to `false`, which must

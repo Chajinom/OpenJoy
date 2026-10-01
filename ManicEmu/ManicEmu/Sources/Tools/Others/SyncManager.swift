@@ -81,11 +81,9 @@ class SyncManager: NSObject {
     }
     
     private func updateiCloudAccountstatus() {
-#if !SIDE_LOAD
         CKContainer.default().accountStatus { [weak self] status, error in
             self?.iCloudServiceEnable = status == .available
         }
-#endif
     }
     
     static func upload(localFilePath: String) {

@@ -101,9 +101,6 @@ final class FilesSyncManager {
     }
     
     func start() {
-#if SIDE_LOAD
-        return
-#else
         guard Settings.iCloudSyncEnableValue else {
             Log.debug("[iCloud Sync] Manager.start skipped (disabled) main=\(Thread.isMainThread)")
             return
@@ -114,7 +111,6 @@ final class FilesSyncManager {
         engine.start()
         startPathMonitor()
         observeIntentRecords()
-#endif
     }
     
     func stop() {
@@ -128,16 +124,12 @@ final class FilesSyncManager {
     }
     
     func noteLocalChange(at url: URL) {
-#if SIDE_LOAD
-        return
-#else
         guard Settings.iCloudSyncEnableValue else {
             Log.debug("[iCloud Sync] noteLocalChange skipped (disabled): \(url.path)")
             return
         }
         Log.debug("[iCloud Sync] Manager.noteLocalChange \(url.path)")
         engine.noteLocalChange(at: url)
-#endif
     }
     
     func noteLocalChange(path: String) {
@@ -145,12 +137,8 @@ final class FilesSyncManager {
     }
     
     func noteLocalRemoval(at url: URL) {
-#if SIDE_LOAD
-        return
-#else
         guard Settings.iCloudSyncEnableValue else { return }
         engine.noteLocalRemoval(at: url)
-#endif
     }
     
     func noteLocalRemoval(path: String) {
@@ -160,25 +148,18 @@ final class FilesSyncManager {
     /// Drop Drive copies when the user deletes a game, even if ROM sync is off
     /// and the cloud file was kept.
     func noteGameROMRemoval(for game: Game) {
-#if SIDE_LOAD
-        return
-#else
         guard FilesSyncPolicy.isDriveSyncAvailable else { return }
         let urls = game.iCloudROMFileURLs
         Log.debug("[iCloud Sync] noteGameROMRemoval game=\(game.name) count=\(urls.count)")
         for url in urls {
             noteLocalRemoval(at: url)
         }
-#endif
     }
     
     func romAvailability(for game: Game) -> FilesSyncROMAvailability {
         if game.isRomExtsts {
             return .local
         }
-#if SIDE_LOAD
-        return .missing
-#else
         if !Settings.iCloudSyncEnableValue {
             return .missing
         }
@@ -193,14 +174,9 @@ final class FilesSyncManager {
             }
         }
         return .missing
-#endif
     }
     
     func ensureROM(for game: Game, completion: ((Error?) -> Void)? = nil) {
-#if SIDE_LOAD
-        completion?(NSError(domain: "FilesSync", code: 1, userInfo: [NSLocalizedDescriptionKey: "ROM sync disabled"]))
-        return
-#else
         if !FilesSyncPolicy.shouldSyncROM(game) {
             completion?(NSError(domain: "FilesSync", code: 1, userInfo: [NSLocalizedDescriptionKey: "ROM sync disabled"]))
             return
@@ -223,21 +199,15 @@ final class FilesSyncManager {
                 completion?(errorToReport)
             }
         }
-#endif
     }
     
     func ensureLocal(at url: URL, completion: ((Error?) -> Void)? = nil) {
-#if SIDE_LOAD
-        completion?(nil)
-        return
-#else
         Task.detached {
             let error = await self.engine.ensureLocal(at: url)
             await MainActor.run {
                 completion?(error)
             }
         }
-#endif
     }
     
     func cloudFileExists(localFilePath: String, completion: ((Bool) -> Void)? = nil) {
@@ -254,20 +224,12 @@ final class FilesSyncManager {
     }
     
     func reconcile() {
-#if SIDE_LOAD
-        return
-#else
         guard Settings.iCloudSyncEnableValue else { return }
         Log.debug("[iCloud Sync] Manager.reconcile requested")
         engine.requestReconcile(full: false)
-#endif
     }
     
     func repair(_ handler: @escaping (FilesSyncRepairEvent) -> Void) -> Bool {
-#if SIDE_LOAD
-        DispatchQueue.main.async { handler(.notStarted) }
-        return false
-#else
         guard Settings.iCloudSyncEnableValue else {
             Log.debug("[iCloud Sync] Manager.repair skipped (disabled)")
             DispatchQueue.main.async { handler(.notStarted) }
@@ -275,37 +237,25 @@ final class FilesSyncManager {
         }
         Log.debug("[iCloud Sync] Manager.repair requested")
         return engine.requestRepair(handler)
-#endif
     }
     
     func excludeCloudROMs(for games: [Game]) {
-#if SIDE_LOAD
-        return
-#else
         guard FilesSyncPolicy.isDriveSyncAvailable else { return }
         var urls: [URL] = []
         for game in games {
             urls.append(contentsOf: game.iCloudROMFileURLs)
         }
         engine.excludeCloudCopies(urls: urls)
-#endif
     }
     
     /// The user changed the Wi-Fi-only switch or the ROM size ceiling.
     func handleROMTransferLimitsChange() {
-#if SIDE_LOAD
-        return
-#else
         guard FilesSyncPolicy.isDriveSyncAvailable else { return }
         engine.handleROMLimitsChange()
-#endif
     }
     
     /// Upload or evict Drive copies after the user assigns or changes GameType.
     func applyROMSyncAfterGameTypeChange(for games: [Game]) {
-#if SIDE_LOAD
-        return
-#else
         guard FilesSyncPolicy.isDriveSyncAvailable, !games.isEmpty else { return }
         var evict: [Game] = []
         for game in games {
@@ -318,13 +268,9 @@ final class FilesSyncManager {
         if !evict.isEmpty {
             excludeCloudROMs(for: evict)
         }
-#endif
     }
     
     func uploadROMFiles(for game: Game, extraFiles: [URL] = []) {
-#if SIDE_LOAD
-        return
-#else
         guard FilesSyncPolicy.isDriveSyncAvailable else {
             Log.debug("[iCloud Sync] uploadROMFiles skipped (iCloud unavailable): \(game.name)")
             return
@@ -339,7 +285,6 @@ final class FilesSyncManager {
         for url in Set(urls) {
             noteLocalChange(at: url)
         }
-#endif
     }
     
     func handleDidBecomeActive() {
@@ -405,9 +350,6 @@ final class FilesSyncManager {
     }
     
     private func observeIntentRecords() {
-#if SIDE_LOAD
-        return
-#else
         intentToken = Database.realm.objects(FilesSyncRecord.self).where { !$0.isDeleted }.observe(on: intentQueue) { [weak self] changes in
             guard let self else { return }
             switch changes {
@@ -424,6 +366,5 @@ final class FilesSyncManager {
                 Log.debug("[iCloud Sync] intent observe error: \(error)")
             }
         }
-#endif
     }
 }

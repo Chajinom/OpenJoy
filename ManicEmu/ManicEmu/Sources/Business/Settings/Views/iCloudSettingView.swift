@@ -10,7 +10,6 @@
 import UIKit
 import RealmSwift
 
-#if !SIDE_LOAD
 class ICloudSettingView: BaseView {
     
     private enum MainRow {
@@ -502,4 +501,3 @@ class ICloudSettingView: BaseView {
 }
 
 extension ICloudSettingView: ShowableView {}
-#endif

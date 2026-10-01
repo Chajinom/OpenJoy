@@ -142,9 +142,6 @@ final class FilesSyncEngine {
     }
     
     func start() {
-#if SIDE_LOAD
-        return
-#else
         let alreadyStarted = withLock { () -> Bool in
             if started { return true }
             started = true
@@ -158,7 +155,6 @@ final class FilesSyncEngine {
         enqueueWork("bootstrap") { [weak self] in
             await self?.bootstrap()
         }
-#endif
     }
     
     func stop() {
@@ -369,9 +365,6 @@ final class FilesSyncEngine {
     }
     
     private func bootstrap() async {
-#if SIDE_LOAD
-        return
-#else
         guard isStarted else { return }
         let startedAt = Date()
         Log.debug("[iCloud Sync] bootstrap begin main=\(Thread.isMainThread)")
@@ -418,7 +411,6 @@ final class FilesSyncEngine {
             }
         }
         Log.debug("[iCloud Sync] bootstrap end elapsed=\(String(format: "%.2f", Date().timeIntervalSince(startedAt)))s \(queueSummary())")
-#endif
     }
     
     /// - Parameter forceCloudListing: Re-enumerate the Drive tree even when a cached listing
@@ -428,9 +420,6 @@ final class FilesSyncEngine {
                    cloudFiles: [String: FilesSyncFingerprint]? = nil,
                    saveRootsOnly: Bool = false,
                    forceCloudListing: Bool = false) async -> FilesSyncRepairStats {
-#if SIDE_LOAD
-        return FilesSyncRepairStats()
-#else
         guard isStarted else { return FilesSyncRepairStats() }
         if withLock({ pausedForGameplay }) {
             Log.debug("[iCloud Sync] reconcile skipped (gameplay paused) full=\(full) saveRootsOnly=\(saveRootsOnly)")
@@ -516,7 +505,6 @@ final class FilesSyncEngine {
         }
         Log.debug("[iCloud Sync] reconcile end full=\(full) saveRootsOnly=\(saveRootsOnly) upload=\(stats.uploads) download=\(stats.downloads) delete=\(stats.deletes) skip=\(skipCount) idle=\(idle) elapsed=\(String(format: "%.2f", Date().timeIntervalSince(startedAt)))s \(queueSummary())")
         return stats
-#endif
     }
     
     private func catchUpUntrackedContentTrees() {
