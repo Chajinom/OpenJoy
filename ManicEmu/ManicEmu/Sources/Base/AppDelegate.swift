@@ -15,7 +15,6 @@ import IceCream
 import CloudKit
 #if DEBUG
 import FLEX
-import ShowTouches
 #endif
 
 extension UIWindow {
@@ -29,8 +28,6 @@ extension UIWindow {
             } else {
                 FLEXManager.shared.hideExplorer()
             }
-            UIWindow.configure(ShowTouchesConfig(touchColor: R.Color.Main))
-            UIWindow.showTouches()
 #endif
         }
     }
