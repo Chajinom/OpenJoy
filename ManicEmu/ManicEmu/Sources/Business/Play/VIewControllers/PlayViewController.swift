@@ -1446,7 +1446,7 @@ extension PlayViewController {
                     }
                 }
             }
-            if ExternalGameControllerManager.shared.connectedControllers.count > 0 && Settings.defalut.fullScreenWhenConnectController {
+            if ExternalGameControllerManager.shared.connectedControllers.contains(where: { $0.inputType == .mfi }) && Settings.defalut.fullScreenWhenConnectController {
                 self.manicGame.forceFullSkin = true
             }
             updateNDSCursor()

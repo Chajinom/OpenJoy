@@ -1,0 +1,32 @@
+From 4935bce65c67d5598518a01645dde9850e604bf3 Mon Sep 17 00:00:00 2001
+From: ChajinOm <Chajinom@gmail.com>
+Date: Thu, 1 Oct 2026 10:01:21 -0500
+Subject: [PATCH] controller: keep empty inputView when physical keyboard owns
+ input
+
+Returning nil lets iOS present the software keyboard. iPadOS reports a
+phantom GCKeyboard (Universal Control / paired BT keyboard), which hid
+the on-screen skin and popped the iOS keyboard over the game.
+---
+ DeltaCore/UI/Controller/ControllerView.swift | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/DeltaCore/UI/Controller/ControllerView.swift b/DeltaCore/UI/Controller/ControllerView.swift
+index 0266a21..c1125a1 100644
+--- a/DeltaCore/UI/Controller/ControllerView.swift
++++ b/DeltaCore/UI/Controller/ControllerView.swift
+@@ -445,8 +445,9 @@ extension ControllerView
+     public override var inputView: UIView? {
+         if let keyboardController = ExternalGameControllerManager.shared.keyboardController, keyboardController.playerIndex != nil
+         {
+-            // Don't display any inputView if keyboard is connected and has non-nil player index.
+-            return nil
++            // Keyboard is connected and has non-nil player index: show an empty inputView so the
++            // software keyboard never appears (iPadOS can report a keyboard that isn't physically attached).
++            return UIView(frame: .zero)
+         }
+         
+         return self.controllerInputView
+-- 
+2.54.0 (Apple Git-157)
+
