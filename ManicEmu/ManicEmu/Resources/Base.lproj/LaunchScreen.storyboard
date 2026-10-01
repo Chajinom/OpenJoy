@@ -23,14 +23,14 @@
                                 <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icon_corner" translatesAutoresizingMaskIntoConstraints="NO" id="X4q-0E-ySM">
-                                <rect key="frame" x="180" y="358" width="80" height="80"/>
+                                <rect key="frame" x="135" y="333" width="170" height="170"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="80" id="CfA-Vj-G08"/>
-                                    <constraint firstAttribute="width" constant="80" id="Z9y-tR-Fth"/>
+                                    <constraint firstAttribute="height" constant="170" id="CfA-Vj-G08"/>
+                                    <constraint firstAttribute="width" constant="170" id="Z9y-tR-Fth"/>
                                 </constraints>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="number" keyPath="layerCornerRadius">
-                                        <real key="value" value="20"/>
+                                        <real key="value" value="42"/>
                                     </userDefinedRuntimeAttribute>
                                     <userDefinedRuntimeAttribute type="boolean" keyPath="masksToBounds" value="YES"/>
                                 </userDefinedRuntimeAttributes>
@@ -42,7 +42,7 @@
                         <color key="backgroundColor" red="0.090196078431372548" green="0.090196078431372548" blue="0.11372549019607843" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="yFS-J3-ZEP" firstAttribute="centerX" secondItem="dGb-Sc-2GC" secondAttribute="centerX" id="2uJ-Uu-E2J"/>
-                            <constraint firstItem="X4q-0E-ySM" firstAttribute="centerY" secondItem="dGb-Sc-2GC" secondAttribute="centerY" constant="-80" id="Lbr-9E-A9S"/>
+                            <constraint firstItem="X4q-0E-ySM" firstAttribute="centerY" secondItem="dGb-Sc-2GC" secondAttribute="centerY" constant="-140" id="Lbr-9E-A9S"/>
                             <constraint firstItem="dGb-Sc-2GC" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="MQB-YU-gS0"/>
                             <constraint firstItem="dGb-Sc-2GC" firstAttribute="height" secondItem="Ze5-6b-2t3" secondAttribute="height" id="Qa3-cL-cjQ"/>
                             <constraint firstItem="dGb-Sc-2GC" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" id="flh-WP-GEw"/>

@@ -292,7 +292,7 @@ private final class LaunchPlaceholderViewController: UIViewController {
         let iconImageView = UIImageView(image: R.image.icon_corner())
         iconImageView.contentMode = .scaleAspectFill
         iconImageView.clipsToBounds = true
-        iconImageView.layerCornerRadius = 20
+        iconImageView.layerCornerRadius = 42
         
         let titleImageView = UIImageView(image: R.image.app_title_light())
         titleImageView.contentMode = .scaleToFill
@@ -312,8 +312,8 @@ private final class LaunchPlaceholderViewController: UIViewController {
         }
         iconImageView.snp.makeConstraints { make in
             make.centerX.equalToSuperview()
-            make.centerY.equalToSuperview().offset(-80)
-            make.size.equalTo(80)
+            make.centerY.equalToSuperview().offset(-140)
+            make.size.equalTo(170)
         }
         titleImageView.snp.makeConstraints { make in
             make.centerX.equalToSuperview()
