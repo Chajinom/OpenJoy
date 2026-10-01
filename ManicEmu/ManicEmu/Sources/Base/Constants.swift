@@ -1179,9 +1179,9 @@ extension _R {
         static let ManicHome = URL(string: ManicEMU)!
         static let AppReview = URL(string: ManicEMU)!
         static let AppStoreUrl = URL(string: ManicEMU)!
-        static let TermsOfUse = URL(string: ManicEMU + "apps/capibarago")!
-        static let PrivacyPolicy = URL(string: ManicEMU + "apps/capibarago/privacy")!
-        static let PaymentTerms = URL(string: ManicEMU + "apps/capibarago")!
+        static let TermsOfUse = URL(string: ManicEMU + "apps/openjoy")!
+        static let PrivacyPolicy = URL(string: ManicEMU + "apps/openjoy/privacy")!
+        static let PaymentTerms = URL(string: ManicEMU + "apps/openjoy")!
         static let FAQ = URL(string: ManicEMU + "FAQ")!
         static let GameImportGuide = URL(string: ManicEMU + "support")!
         static let SkinUsageGuide = URL(string: ManicEMU)!
