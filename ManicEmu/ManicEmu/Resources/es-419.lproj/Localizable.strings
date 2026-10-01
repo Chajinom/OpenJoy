@@ -1173,3 +1173,5 @@ Si quieres mejorar tu experiencia, PlayCase combina perfecto con esta funda.";
 "ThermalNoticeReduced" = "El dispositivo se está calentando: rendimiento reducido para ayudar a enfriarlo";
 "ThermalNoticeMinimal" = "El dispositivo está muy caliente: rendimiento aún más reducido. Considera bajar la resolución del juego";
 "ThermalNoticeRecovered" = "El dispositivo se enfrió: configuración original restaurada";
+"DedicationTitle" = "Dedicatorias";
+"DedicationDetail" = "OpenJoy es un fork de ManicEMU y honra la memoria de Lily, a quien se dedicó originalmente este proyecto.\n\nDios te tenga en la gloria; te bendecimos.\n\nIn Memoriam Lily 🌻 — 3 de noviembre de 2023";

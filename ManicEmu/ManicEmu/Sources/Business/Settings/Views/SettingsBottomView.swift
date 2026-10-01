@@ -27,7 +27,6 @@ class SettingsBottomView: BaseView {
                                                  color: R.Color.Red)))
         supportUsStyles.append(.detail(.extraSmallText(R.string.localizable.donateDesc(),
                                                        color: R.Color.Red)))
-        supportUsStyles.append(.chevron(ASChevron(icon: .symbol(.chevronRight, colors: [R.Color.Red]))))
         let supportUsView = ASListItemView()
         supportUsView.styles = supportUsStyles
         supportUsContainer.addSubview(supportUsView)
@@ -35,31 +34,19 @@ class SettingsBottomView: BaseView {
             make.leading.trailing.equalToSuperview().inset(R.Size.ContentSpaceSmall)
             make.top.bottom.equalToSuperview()
         }
-        supportUsView.enablePressEffect = true
         supportUsView.enableFocusEffects = false
-        supportUsView.addTapGesture { gesture in
-            UIApplication.shared.open(R.URLs.Donate)
-        }
         
 #endif
-        
-        let rateUsView = SettingsRateUsView()
-        addSubview(rateUsView)
-        rateUsView.snp.makeConstraints { make in
-            make.leading.trailing.equalToSuperview()
-            make.height.equalTo(100)
-#if SIDE_LOAD
-            make.top.equalTo(supportUsContainer.snp.bottom).offset(R.Size.ContentSpaceMedium)
-#else
-            make.top.equalToSuperview()
-#endif
-        }
         
         let infoView = SettingsInfoView()
         addSubview(infoView)
         infoView.snp.makeConstraints { make in
             make.leading.trailing.equalToSuperview()
-            make.top.equalTo(rateUsView.snp.bottom).offset(R.Size.ContentSpaceMedium)
+#if SIDE_LOAD
+            make.top.equalTo(supportUsContainer.snp.bottom).offset(R.Size.ContentSpaceMedium)
+#else
+            make.top.equalToSuperview()
+#endif
         }
     }
     

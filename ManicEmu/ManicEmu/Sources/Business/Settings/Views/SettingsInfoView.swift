@@ -39,13 +39,7 @@ class SettingsInfoView: BaseView {
         starView.snp.makeConstraints { make in
             make.top.equalTo(versionLabel.snp.bottom).offset(40)
             make.centerX.equalToSuperview()
-        }
-        
-        let lilyView = UIImageView(image: R.image.lily())
-        addSubview(lilyView)
-        lilyView.snp.makeConstraints { make in
-            make.top.equalTo(starView.snp.bottom).offset(40)
-            make.centerX.equalToSuperview()
+            make.bottom.equalToSuperview().inset(R.Size.ContentSpaceMedium)
         }
     }
     

@@ -1207,3 +1207,5 @@ Press the controller button to complete mapping...";
 "ThermalNoticeReduced" = "Device is getting warm — performance reduced to help it cool down";
 "ThermalNoticeMinimal" = "Device is hot — performance reduced further. Consider lowering the game resolution";
 "ThermalNoticeRecovered" = "Device cooled down — original settings restored";
+"DedicationTitle" = "Dedications";
+"DedicationDetail" = "OpenJoy is a fork of ManicEMU and honors the memory of Lily, to whom this project was originally dedicated.\n\nMay God keep you in His glory; we bless you.\n\nIn Memoriam Lily 🌻 — Nov 3rd, 2023";

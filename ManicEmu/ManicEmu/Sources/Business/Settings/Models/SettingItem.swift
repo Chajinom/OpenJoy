@@ -41,7 +41,8 @@ struct SettingItem {
              privacyPolicy,
              featuredItems,
              coverScraping,
-             resetTips
+             resetTips,
+             dedication
     }
     
     var type: ItemType
@@ -134,7 +135,7 @@ struct SettingItem {
             [R.Color.Orange]
         case .autoSaveState, .rumble, .feedback, .resetTips:
             [R.Color.Green]
-        case .skin, .skinSound, .about:
+        case .skin, .skinSound, .about, .dedication:
             [R.Color.Pink]
         case .airPlay, .qq, .telegram, .shareApp, .coverScraping:
             [R.Color.Indigo]
@@ -215,6 +216,8 @@ struct SettingItem {
             ASIcon.symbolImage(R.image.cover_iconSymbols(), colors: iconColors)
         case .resetTips:
             ASIcon.symbol(.textBubble, colors: iconColors)
+        case .dedication:
+            ASIcon.symbol(.heartFill, colors: iconColors)
         }
     }
     
@@ -284,6 +287,8 @@ struct SettingItem {
             R.string.localizable.coverScraping()
         case .resetTips:
             R.string.localizable.resetTips()
+        case .dedication:
+            R.string.localizable.dedicationTitle()
         }
     }
     
@@ -307,9 +312,6 @@ struct SettingItem {
         } else if type == .triggerPro {
             return R.string.localizable.triggerProDesc()
         } else if type == .iCloud {
-#if SIDE_LOAD
-            return R.string.localizable.iCloudNotEnable()
-#else
             if !Settings.defalut.iCloudSyncEnable {
                 return R.string.localizable.iCloudNotEnable()
             }
@@ -327,7 +329,6 @@ struct SettingItem {
                 }
                 return R.string.localizable.iCloudSyncing()
             }
-#endif
         } else if type == .resetTips {
             return R.string.localizable.resetTipsDesc()
         }

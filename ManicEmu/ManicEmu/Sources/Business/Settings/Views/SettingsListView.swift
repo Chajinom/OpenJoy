@@ -73,6 +73,7 @@ class SettingsListView: BaseView {
             } else if section == .advance {
 #if SIDE_LOAD
                 datas[section] = [.init(type: .airPlay),
+                                  .init(type: .iCloud),
                                   .init(type: .fullScreenWhenConnectController),
                                   .init(type: .bios),
                                   .init(type: .respectSilentMode),
@@ -103,12 +104,11 @@ class SettingsListView: BaseView {
 #endif
             } else if section == .support {
                 datas[section] = [.init(type: .FAQ),
-                                  .init(type: .feedback),
-                                  .init(type: .qq),
-                                  .init(type: .discord)]
+                                  .init(type: .feedback)]
                 
             } else if section == .others {
                 datas[section] = [.init(type: .about),
+                                  .init(type: .dedication),
                                   .init(type: .shareApp),
                                   .init(type: .clearCache),
                                   .init(type: .resetTips),
@@ -124,10 +124,6 @@ class SettingsListView: BaseView {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        
-        topView.membershipView.addTapGesture { [weak self] gesture in
-            self?.showMemberShip()
-        }
         
         let listView = ASListPageView(getListPage())
         listView.didActionOccurred = { [weak self] action in
@@ -187,7 +183,7 @@ class SettingsListView: BaseView {
             case .top:
                 sections.append(ASListPage.Section(cells: [.custom(topView)],
                                                    decoration: .init(enable: false),
-                                                   itemLayout: .fixedHeight((UIDevice.isPhone && UIDevice.isLandscape) ? 165 : 301)))
+                                                   itemLayout: .fixedHeight((UIDevice.isPhone && UIDevice.isLandscape) ? 165 : 181)))
                 
             case .general, .advance, .support, .others:
                 var header: ASListPage.Supplementary? = nil
@@ -198,7 +194,7 @@ class SettingsListView: BaseView {
                 sections.append(section)
                 
             case .bottom:
-                var cellHeight = 479.0
+                var cellHeight = 363.0
 #if SIDE_LOAD
                 cellHeight += 76
 #endif
@@ -365,6 +361,11 @@ class SettingsListView: BaseView {
                                 ASWebView.show(url: R.URLs.AboutUS)
                             }
                             
+                        case .dedication:
+                            UIView.makeAlert(title: R.string.localizable.dedicationTitle(),
+                                             detail: R.string.localizable.dedicationDetail(),
+                                             cancelTitle: R.string.localizable.confirmTitle())
+                            
                         case .triggerPro:
                             if UIDevice.isPad {
                                 didTapDetailView?(TriggerProManageView(showClose: false))
@@ -380,13 +381,11 @@ class SettingsListView: BaseView {
                             }
                             
                         case .iCloud:
-#if !SIDE_LOAD
                             if UIDevice.isPad {
                                 didTapDetailView?(ICloudSettingView(showClose: false))
                             } else {
                                 ICloudSettingView.show()
                             }
-#endif
                             
                         case .jit:
                             if UIDevice.isPad {
