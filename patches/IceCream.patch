@@ -1,5 +1,14 @@
+From 3a42ea0399224ab512a09c87f249b1f73d7e5661 Mon Sep 17 00:00:00 2001
+From: ChajinOm <Chajinom@gmail.com>
+Date: Thu, 1 Oct 2026 10:01:21 -0500
+Subject: [PATCH] Vendor realm-swift locally for Xcode 26.4 build
+
+---
+ Package.swift | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
 diff --git a/Package.swift b/Package.swift
-index f43554c..3905562 100644
+index f43554c..66c1b69 100644
 --- a/Package.swift
 +++ b/Package.swift
 @@ -13,10 +13,8 @@ let package = Package(
@@ -10,8 +19,11 @@ index f43554c..3905562 100644
 -            url: "https://github.com/Daiuno/realm-swift.git",
 -            branch: "manicemu"
 -        )
-+        // Local copy: allows the s2geometry libc++ fix to persist under Xcode 27.
++        // Vendored locally: remote branch lacks the s2 SearchState operator< fix.
 +        .package(path: "../realm-swift")
      ],
      targets: [
          .target(
+-- 
+2.54.0 (Apple Git-157)
+

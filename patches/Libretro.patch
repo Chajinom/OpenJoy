@@ -1,15 +1,64 @@
-diff --git a/ui/drivers/cocoa/cocoa_common.m b/ui/drivers/cocoa/cocoa_common.m
-index f43ab41..b267dcb 100644
---- a/ui/drivers/cocoa/cocoa_common.m
-+++ b/ui/drivers/cocoa/cocoa_common.m
-@@ -149,7 +149,9 @@ + (CocoaView*)get
-       view.displayLink = [CADisplayLink displayLinkWithTarget:view selector:@selector(step:)];
- #if __IPHONE_OS_VERSION_MAX_ALLOWED >= 150000 || __TV_OS_VERSION_MAX_ALLOWED >= 150000
-       if (@available(iOS 15.0, tvOS 15.0, *))
--         [view.displayLink setPreferredFrameRateRange:CAFrameRateRangeDefault];
-+         /* Cap the runloop at 60fps: emulated systems run at 60fps or less, so
-+          * letting ProMotion tick at 120Hz only doubles wakeups and presents. */
-+         [view.displayLink setPreferredFrameRateRange:CAFrameRateRangeMake(60, 60, 60)];
- #endif
-       [view.displayLink addToRunLoop:[NSRunLoop currentRunLoop] forMode:NSDefaultRunLoopMode];
- #elif defined(OSX) && __MAC_OS_X_VERSION_MAX_ALLOWED >= 140000
+From 8e209eee6c31110aee338d4e78aa00ae4b244983 Mon Sep 17 00:00:00 2001
+From: ChajinOm <Chajinom@gmail.com>
+Date: Thu, 1 Oct 2026 10:01:13 -0500
+Subject: [PATCH] mic: don't spin waiting for live input in
+ microphone_driver_read
+
+Azahar's Service::MIC reads every frame; blocking until the FIFO filled
+kept the main thread at ~86% inside the mic path during Pokemon-Amie.
+Pull what's available, pad the rest with silence.
+---
+ audio/microphone_driver.c | 36 ++++++++++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
+
+diff --git a/audio/microphone_driver.c b/audio/microphone_driver.c
+index 9e275f6f79..2bc78af7ff 100644
+--- a/audio/microphone_driver.c
++++ b/audio/microphone_driver.c
+@@ -663,21 +663,29 @@ int microphone_driver_read(retro_microphone_t *microphone, int16_t* frames, size
+ 
+    retro_assert(mic_st->input_frames != NULL);
+ 
+-   while (FIFO_READ_AVAIL(microphone->outgoing_samples) < num_frames * sizeof(int16_t))
+-   { /* Until we can give the core the frames it asked for... */
+-      size_t frames_to_read = MIN(AUDIO_CHUNK_SIZE_NONBLOCKING, frames_remaining);
+-      size_t frames_read    = 0;
+-
+-      /* If the game is running and the mic driver is active... */
+-      if (!core_paused)
+-         frames_read = microphone_driver_flush(mic_st, microphone, frames_to_read);
+-
+-      /* Otherwise, advance the counters. We're not gonna get new data,
+-       * but we still need to finish this loop */
+-      frames_remaining -= frames_read;
+-   } /* If the queue already has enough samples to give, the loop will be skipped */
++   /* Never wait for the live microphone: spinning here ran on the main
++    * (emulation) thread and starved the core. Pull whatever the driver has
++    * right now, then pad with silence. */
++   if (!core_paused)
++   {
++      unsigned pulls;
++      for (pulls = 0; pulls < 4 && FIFO_READ_AVAIL(microphone->outgoing_samples) < num_frames * sizeof(int16_t); pulls++)
++      {
++         size_t frames_to_read = MIN(AUDIO_CHUNK_SIZE_NONBLOCKING, frames_remaining);
++         if (microphone_driver_flush(mic_st, microphone, frames_to_read) == 0)
++            break;
++      }
++   }
+ 
+-   fifo_read(microphone->outgoing_samples, frames, num_frames * sizeof(int16_t));
++   {
++      size_t avail_bytes = FIFO_READ_AVAIL(microphone->outgoing_samples);
++      size_t need_bytes  = num_frames * sizeof(int16_t);
++      size_t read_bytes  = MIN(avail_bytes, need_bytes);
++      if (read_bytes)
++         fifo_read(microphone->outgoing_samples, frames, read_bytes);
++      if (read_bytes < need_bytes)
++         memset((uint8_t*)frames + read_bytes, 0, need_bytes - read_bytes);
++   }
+    return (int)num_frames;
+ }
+ 
+-- 
+2.54.0 (Apple Git-157)
+
