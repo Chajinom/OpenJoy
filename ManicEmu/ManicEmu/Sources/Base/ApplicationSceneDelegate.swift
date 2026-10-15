@@ -123,6 +123,12 @@ class ApplicationSceneDelegate: UIResponder, UIWindowSceneDelegate {
         FilesSyncManager.shared.handleDidBecomeActive()
     }
     
+    func sceneDidEnterBackground(_ scene: UIScene) {
+#if SIDE_LOAD
+        StikJITHostCoordinator.shared.shutdownForBackground()
+#endif
+    }
+    
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         for URLContext in URLContexts {
             let url = URLContext.url

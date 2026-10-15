@@ -82,7 +82,6 @@ class SettingsListView: BaseView {
                                   .init(type: .skinSound),
                                   .init(type: .retro),
                                   .init(type: .triggerPro),
-                                  .init(type: .jit),
                                   .init(type: .shaders),
                                   .init(type: .globalCoreSwitch),
                 ]
@@ -97,7 +96,6 @@ class SettingsListView: BaseView {
                                   .init(type: .skinSound),
                                   .init(type: .retro),
                                   .init(type: .triggerPro),
-                                  .init(type: .jit),
                                   .init(type: .shaders),
                                   .init(type: .globalCoreSwitch),
                 ]

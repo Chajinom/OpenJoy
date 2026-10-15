@@ -1262,19 +1262,6 @@ class Game: Object, ObjectUpdatable {
     }
     
     var supportJit: Bool {
-        if (isCitra3DS && !Settings.defalut.threeDSAdvancedSettingMode) ||
-            isAzahar3DS ||
-            gameType == .psp ||
-            (gameType == .ds && defaultCore == 0) ||
-            gameType == .n64 ||
-            (gameType == .ps1 && defaultCore == 0) ||
-            gameType == .dc ||
-            isSegaArcade ||
-            gameType == .dos ||
-            gameType == .symbian ||
-            isDolphinCore {
-            return true
-        }
         return false
     }
     

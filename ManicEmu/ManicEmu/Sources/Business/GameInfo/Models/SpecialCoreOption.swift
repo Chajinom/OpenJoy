@@ -142,6 +142,8 @@ enum SpecialCoreOption: String {
     case citra_use_skip_duplicate_frames
     case citra_cpu_clock_percentage
     case citra_shaders_accurate_mul
+    case citra_use_hw_shader
+    case citra_use_disk_shader_cache
     //a2600
     case stella_crop_hoverscan
     //a5200
@@ -582,6 +584,9 @@ enum SpecialCoreOption: String {
                                                                      storeKey: .coreOptionsKey(gameId: game.id, defaultCore: game.defaultCore),
                                                                      bestEfforts: true)?.coreOptionsValue {
             resolvedCoreConfigs += storeCoreConfigs
+        }
+        if game.isAzahar3DS, let dynamicClock = optimizationCoreConfigs[.citra_cpu_clock_percentage] {
+            resolvedCoreConfigs[Self.citra_cpu_clock_percentage.rawValue] = dynamicClock
         }
         // SoftGPU stays available; only its rasterizer JIT needs executable memory.
         if game.gameType == .psp, !LibretroCore.jitAvailable() || !game.jit {

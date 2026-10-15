@@ -918,7 +918,7 @@ class PlayViewController: GameViewController {
 #if SIDE_LOAD
         if LibretroCore.jitAvailable(), manicGame.supportJit, manicGame.jit, !manicGame.safeMode {
             if StikJITManager.shared.jitLaunchMode == .builtInDebugger, ProcessInfo.processInfo.hasTXM {
-                StikJITHostCoordinator.shared.reacquireAfterDetach()
+                StikJITHostCoordinator.shared.shutdownJITSession()
             } else {
                 if #available(iOS 26.0, tvOS 26.0, *), ProcessInfo.processInfo.hasTXM {
                     _ = StikJITHostCoordinator.shared.openExternalDebugger()
@@ -1957,8 +1957,16 @@ extension PlayViewController {
             } else if manicGame.gameType == ._3ds {
                 ThreeDS.isAzaharCore = manicGame.isAzahar3DS
                 if manicGame.isAzahar3DS {
+                    let clockPct = OpenJoy3DSBooster.prepareCartridge(game: manicGame, jitEnabled: false)
+                    OpenJoy3DSBooster.activateRuntimeIfNeeded(jitEnabled: false)
                     updateLibretroCoreConfigs(core: .Azahar, configs: [
                         .citra_use_cpu_jit: "disabled",
+                        .citra_use_shader_jit: "disabled",
+                        .citra_cpu_clock_percentage: clockPct,
+                        .citra_use_hw_shader: "enabled",
+                        .citra_use_disk_shader_cache: "enabled",
+                        .citra_use_skip_duplicate_frames: "enabled",
+                        .citra_shaders_accurate_mul: "disabled",
                         .citra_use_default_aes_key: manicGame.isAzaharArticBase || manicGame.isArticBaseHomeMenu || manicGame.is3DSHomeMenuGame ? "enabled" : "disabled",
                         .citra_required_online_lle_modules: manicGame.isArticBaseHomeMenu ? "enabled" : "disabled",
                         .citra_motion_rotation: Self.motionRotationValue()
@@ -2256,15 +2264,16 @@ extension PlayViewController {
             } else if manicGame.gameType == ._3ds {
                 ThreeDS.isAzaharCore = manicGame.isAzahar3DS
                 if manicGame.isAzahar3DS {
-                    let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                    if enableJIT {
-                        setupUniversalScript(gameType: ._3ds)
-                    }
+                    let enableJIT = false
+                    let clockPct = OpenJoy3DSBooster.prepareCartridge(game: manicGame, jitEnabled: enableJIT)
+                    OpenJoy3DSBooster.activateRuntimeIfNeeded(jitEnabled: enableJIT)
                     let enableLLE = (manicGame.isArticBaseHomeMenu || (manicGame.getExtraInt(key: ExtraKey.emulationAccuracy.rawValue) ?? 0 == 1)) ? true : false
                     updateLibretroCoreConfigs(core: .Azahar, configs: [
-                        .citra_use_cpu_jit: enableJIT ? "enabled" : "disabled",
-                        .citra_use_shader_jit: enableJIT ? "enabled" : "disabled",
-                        .citra_cpu_clock_percentage: "100",
+                        .citra_use_cpu_jit: "disabled",
+                        .citra_use_shader_jit: "disabled",
+                        .citra_cpu_clock_percentage: clockPct,
+                        .citra_use_hw_shader: "enabled",
+                        .citra_use_disk_shader_cache: "enabled",
                         .citra_use_skip_duplicate_frames: "enabled",
                         .citra_shaders_accurate_mul: "disabled",
                         .citra_use_default_aes_key: manicGame.isAzaharArticBase || manicGame.isArticBaseHomeMenu || manicGame.is3DSHomeMenuGame ? "enabled" : "disabled",
@@ -2908,10 +2917,9 @@ extension PlayViewController {
             gameMetalView.snp.makeConstraints { make in
                 make.edges.equalTo(controllerView)
             }
-            let jitEnable = LibretroCore.jitAvailable() ? manicGame.jit : false
-            if jitEnable {
-                setupUniversalScript(gameType: ._3ds)
-            }
+            let jitEnable = false
+            _ = OpenJoy3DSBooster.prepareCartridge(game: manicGame, jitEnabled: jitEnable)
+            OpenJoy3DSBooster.activateRuntimeIfNeeded(jitEnabled: jitEnable)
             citraCore?.start(withGameURL: manicGame.romUrl,
                              metalView: gameMetalView as! MTKView,
                              metalViewFrame: frames.skinFrame,
@@ -3048,6 +3056,7 @@ extension PlayViewController {
                         // Register Azahar SWKBD after the core is loaded.
                         compltion = { [weak self] _ in
                             guard let self else { return }
+                            OpenJoy3DSBooster.activateRuntimeIfNeeded(jitEnabled: false)
                             LibretroCore.sharedInstance().registerAzaharKeyboard { [weak self] config in
                                 guard let self else { return }
                                 self.pauseEmulationIfNeed()

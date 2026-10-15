@@ -120,6 +120,37 @@ final class OpenJoyTunnelManager {
         poll()
     }
 
+    /// Stop the tunnel once JIT work is done. NetworkExtension providers outlive
+    /// the app, so without an explicit stop the VPN stays on forever. A pending
+    /// `ensureConnected` always wins: it is skipped rather than torn down.
+    func disconnect() {
+        guard !isStarting else { return }
+        connectedThisProcess = false
+        NETunnelProviderManager.loadAllFromPreferences { [providerBundleIdentifier] managers, _ in
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.isStarting else { return }
+                guard let manager = managers?.first(where: { ($0.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == providerBundleIdentifier }) else { return }
+                Log.debug("[OpenJoyTunnel] stopping VPN tunnel (JIT idle)")
+                manager.connection.stopVPNTunnel()
+            }
+        }
+    }
+
+    /// Stop and permanently remove any leftover OpenJoy Local JIT VPN profile
+    /// from iOS NetworkExtension preferences so it never affects device networking.
+    func purgeLegacyVPNConfiguration() {
+        connectedThisProcess = false
+        NETunnelProviderManager.loadAllFromPreferences { [providerBundleIdentifier] managers, _ in
+            guard let managers else { return }
+            for manager in managers where (manager.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == providerBundleIdentifier {
+                manager.connection.stopVPNTunnel()
+                manager.removeFromPreferences { _ in
+                    Log.debug("[OpenJoyTunnel] Removed legacy JIT VPN profile from device preferences")
+                }
+            }
+        }
+    }
+
     private func finish(_ result: Result<Void, Error>) {
         let callbacks = completions
         completions.removeAll()

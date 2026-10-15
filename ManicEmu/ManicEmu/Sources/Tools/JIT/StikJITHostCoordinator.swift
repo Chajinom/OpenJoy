@@ -72,54 +72,17 @@ final class StikJITHostCoordinator {
     /// Legacy/PPL only need `CS_DEBUGGED` (already implied by `jitOn`). TXM also
     /// needs a live script / `P_TRACED` to handle `brk`.
     func acquireIfNeeded(game: Game, completion: @escaping () -> Void) {
-        let jitOn = LibretroCore.jitAvailable()
-        guard jitOn, game.supportJit, game.jit, !game.safeMode else {
-            completion()
-            return
-        }
-        if !ProcessInfo.processInfo.hasTXM {
-            completion()
-            return
-        }
-
-        let finish: (Bool, String?) -> Void = { ok, message in
-            self.publishAcquireProgress = false
-            UIView.hideToast(identifier: Self.acquireToastID)
-            if !ok, let message {
-                UIView.makeToast(message: message)
-            }
-            completion()
-        }
-
-        let debuggerListening = scriptSessionLive || EntitlementChecker.isCurrentlyTraced
-        if debuggerListening {
-            completion()
-            return
-        }
-        acquire(reason: .gameLaunch, completion: finish)
+        completion()
     }
 
-    /// Settings "Enable JIT" — always close a live TXM script then remount.
+    /// Settings "Enable JIT" — disabled; OpenJoy uses the native .ojbc booster.
     func acquireNow(completion: @escaping (Bool, String?) -> Void) {
-        acquire(reason: .manual, completion: completion)
+        completion(false, nil)
     }
 
-    /// Cold start: attach built-in JIT when auto-enable is on (default on).
-    /// Scene `connectionOptions` cannot tell icon tap from StikDebug `process_control`
-    /// relaunch — both look like a normal launch. A debugger-started process is already
-    /// `P_TRACED` and/or `CS_DEBUGGED` before our code runs (cannot tell StikDebug vs Xcode).
+    /// Cold start: purge any leftover JIT VPN profile instead of mounting JIT/VPN.
     func enableOnLaunchIfNeeded() {
-        guard StikJITManager.shared.jitLaunchMode == .builtInDebugger else { return }
-        guard Settings.defalut.getExtraBool(key: ExtraKey.autoEnableJITOnLaunch.rawValue) ?? true else { return }
-        guard StikJITManager.shared.isBuiltInAvailable, StikJITManager.shared.hasPairingFile else { return }
-        if isLaunchedUnderExternalDebugger { return }
-        acquireNow { ok, message in
-            if ok {
-                UIView.makeToast(message: R.string.localizable.enableJITSuccess())
-            } else if let message, !message.isEmpty {
-                UIView.makeToast(message: message)
-            }
-        }
+        OpenJoyTunnelManager.shared.purgeLegacyVPNConfiguration()
     }
 
     /// True when this process was started (or attached) by a debugger before launch code ran.
@@ -127,9 +90,31 @@ final class StikJITHostCoordinator {
         EntitlementChecker.isCurrentlyTraced || LibretroCore.jitAvailable()
     }
 
-    /// Game exit / cores that send CMD_DETACH: close then remount so the next launch can brk.
-    func reacquireAfterDetach() {
-        acquire(reason: .reattach, completion: { _, _ in })
+    /// Game exit or idle background: detach a live TXM script session, drop the
+    /// helper, and stop the VPN tunnel. The next launch re-acquires lazily via
+    /// `acquireIfNeeded`, so nothing needs to stay mounted while JIT is unused.
+    func shutdownJITSession(completion: (() -> Void)? = nil) {
+        closeLiveScriptSession { [weak self] in
+            defer { completion?() }
+            guard let self, !self.acquireBusy else { return }
+            self.invalidateHelper()
+            OpenJoyTunnelManager.shared.disconnect()
+        }
+    }
+
+    /// App suspended without an active game: release JIT and the VPN tunnel so it
+    /// stops affecting the device. Mid-game backgrounds keep the TXM session —
+    /// the debugger must stay attached to broker `brk` traps on resume.
+    func shutdownForBackground() {
+        guard !PlayViewController.isGaming, !acquireBusy, !closingForRemount else { return }
+        Log.debug("[StikJIT] backgrounded while idle — releasing JIT session and tunnel")
+        var task = UIBackgroundTaskIdentifier.invalid
+        task = UIApplication.shared.beginBackgroundTask {
+            UIApplication.shared.endBackgroundTask(task)
+        }
+        shutdownJITSession {
+            UIApplication.shared.endBackgroundTask(task)
+        }
     }
 
     func prepareDevice(progress: @escaping (String) -> Void, completion: @escaping (Bool, String?) -> Void) {
@@ -228,7 +213,6 @@ final class StikJITHostCoordinator {
     private enum AcquireReason {
         case gameLaunch
         case manual
-        case reattach
     }
 
     private func acquire(reason: AcquireReason, completion: @escaping (Bool, String?) -> Void) {
@@ -294,7 +278,19 @@ final class StikJITHostCoordinator {
         }
 
         closeLiveScriptSession { [weak self] in
-            self?.startEnableJIT(completion: completion)
+            self?.startEnableJIT { ok, message in
+                // Legacy/PPL only needs CS_DEBUGGED, which persists after the
+                // attach — the tunnel is idle from here on. On failure nothing
+                // is using it either. TXM keeps it up while the script listens.
+                // The short delay lets the debugserver conversation wind down
+                // before the tunnel drops.
+                if !ok || !ProcessInfo.processInfo.hasTXM {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                        OpenJoyTunnelManager.shared.disconnect()
+                    }
+                }
+                completion(ok, message)
+            }
         }
     }
 

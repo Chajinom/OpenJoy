@@ -240,12 +240,17 @@ extension UIDevice {
             return .ultra
         }
         
+        // iPad13,4..11 = iPad Pro M1; iPad13,16..17 = iPad Air 5 (M1)
+        // iPad14,3..6 = iPad Pro M2; iPad14,8..11 = iPad Air M2
         // iPad16,1–2 = mini (A17 Pro); 16,3+ = M4 Pro/Air
+        let minor = Int(digits[digits.index(after: comma)...]) ?? 0
         if major <= 7 { return .low }
-        if major <= 13 { return .normal }
+        if major < 13 { return .normal }
+        if major == 13 {
+            return minor >= 4 ? .high : .normal
+        }
         if major < 16 { return .high }
         if major == 16 {
-            let minor = Int(digits[digits.index(after: comma)...]) ?? 0
             return minor >= 3 ? .ultra : .high
         }
         return .ultra

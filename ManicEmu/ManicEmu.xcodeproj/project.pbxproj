@@ -1742,8 +1742,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				57E8A110304A4A110000000D /* JITEnabler.appex in Embed Foundation Extensions */,
-				0F0E00000000000000000011 /* OpenJoyTunnel.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1808,8 +1806,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				57E8A110304A4A11000000A1 /* JITEnabler.appex in Embed Foundation Extensions */,
-				0F0E00000000000000000012 /* OpenJoyTunnel.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -13521,8 +13517,6 @@
 			dependencies = (
 				57909381303C7D9100A53656 /* PBXTargetDependency */,
 				57909382303C7D9100A53656 /* PBXTargetDependency */,
-				57E8A110304A4A1100000009 /* PBXTargetDependency */,
-				0F0E00000000000000000017 /* PBXTargetDependency */,
 			);
 			name = ManicEmuSideload;
 			productName = ManicEMU;
@@ -13588,8 +13582,6 @@
 			dependencies = (
 				57CDCD882FD5CBD3005BA4C8 /* PBXTargetDependency */,
 				57CDCD892FD5CBD3005BA4C8 /* PBXTargetDependency */,
-				57E8A110304A4A11000000A3 /* PBXTargetDependency */,
-				0F0E00000000000000000018 /* PBXTargetDependency */,
 			);
 			name = ManicEmuDebug;
 			productName = ManicEMU;
