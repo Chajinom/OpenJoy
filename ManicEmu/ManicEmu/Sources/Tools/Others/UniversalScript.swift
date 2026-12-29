@@ -20,22 +20,6 @@ private func OpenJoy3DSBoost_TranslateCartridge(
 ) -> Int32
 
 
-private func ojbcDiagLog(_ message: String) {
-    NSLog("[OpenJoy3DSBooster] %@", message)
-    guard let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
-    let url = docs.appendingPathComponent("booster_diag.txt")
-    let line = "\(Date(timeIntervalSince1970: Date().timeIntervalSince1970)) \(message)\n"
-    if let data = line.data(using: .utf8) {
-        if FileManager.default.fileExists(atPath: url.path), let h = try? FileHandle(forWritingTo: url) {
-            try? h.seekToEnd()
-            try? h.write(contentsOf: data)
-            try? h.close()
-        } else {
-            try? data.write(to: url)
-        }
-    }
-}
-
 enum OpenJoy3DSBooster {
     /// Translates/indexes the 3DS ROM into an on-device `.ojbc` bytecode cache
     /// and returns the optimal `citra_cpu_clock_percentage` string for the session.
@@ -73,13 +57,11 @@ enum OpenJoy3DSBooster {
         }
 
         Log.debug("[OpenJoy3DSBooster] .ojbc \(fromCache == 1 ? "loaded" : "built") for \(game.name): blocks=\(blocks) funcs=\(funcs) vfp=\(vfpOps) clock=\(clockPct)%")
-        ojbcDiagLog("ojbc \(fromCache == 1 ? "loaded" : "built") blocks=\(blocks) funcs=\(funcs) vfp=\(vfpOps) clock=\(clockPct)% rec=\(recommended) rom=\(romPath)")
         return "\(clockPct)"
     }
 
     static func activateRuntimeIfNeeded(jitEnabled: Bool) {
         let hooked = OpenJoy3DSBoost_ActivateRuntime(jitEnabled ? 0 : 1)
-        ojbcDiagLog("ActivateRuntime enable=\(jitEnabled ? 0 : 1) hooked=\(hooked)")
         if !jitEnabled {
             Log.debug("[OpenJoy3DSBooster] No-JIT runtime accelerator active (hooked=\(hooked))")
         }
