@@ -560,8 +560,6 @@ extension _R {
         static let HasShowPS1PlayAlert = "HasShowPS1PlayAlert"
         static let HasShowJumpGameInfoAlert = "HasShowJumpGameInfoAlert"
         static let Appearance = "Appearance"
-        static let HasShowPlayCasePromo = "HasShowPlayCasePromo"
-        static let HasImportedPlayCaseSkin = "HasImportedPlayCaseSkin"
         static let HasShowFreeJ2meAlert = "HasShowFreeJ2meAlert"
         static let HasShowDolphinCoreAlert = "HasShowDolphinCoreAlert"
         static let HasPolishSkins = "HasPolishSkins"
@@ -572,7 +570,6 @@ extension _R {
                                                 HasShowSSPlayAlert,
                                                 HasShowPS1PlayAlert,
                                                 HasShowJumpGameInfoAlert,
-                                                HasShowPlayCasePromo,
                                                 HasShowFreeJ2meAlert,
                                                 HasShowDolphinCoreAlert,
                                                 DisableSecondPrompt]
@@ -614,7 +611,7 @@ extension _R {
         static let DCConsoleLanguage = ["Default", "Japanese", "English", "German",  "French",  "Spanish", "Italian"]
         static let DolphinLanguage = ["Japanese", "English", "German", "French", "Spanish", "Italian", "Dutch", "Simplified", "Traditional", "Korean"]
         static let WSwanLanguage = ["English", "Japanese"]
-        static let ManicScheme = "manicemu"
+        static let ManicScheme = "openjoy"
         static var PSXController = "PlayStation Controller"
         static var PSXDualShock = "DualShock"
         static var ThreeDSHomeMenuRegions = ["JPN", "USA", "EUR", "AUS", "CHN", "KOR", "TWN"]
@@ -1251,11 +1248,9 @@ extension _R {
             return Retro.appendingPathComponent("/game/\(gameId)")
         }
         static let MobyGames = URL(string: "https://www.mobygames.com")!
-        static let InstallSideload = URL(string: "sidestore://source?url=https://apps.manicemu.site/altstore")!
         static let SideStore = URL(string: "https://sidestore.io")!
         static let GLSLShaders = URL(string: "https://buildbot.libretro.com/assets/frontend/shaders_glsl.zip")!
         static let SlangShaders = URL(string: "https://buildbot.libretro.com/assets/frontend/shaders_slang.zip")!
-        static let PlayCasePromo = URL(string: "https://playcase.gg/playmanic")!
         static let FetchMeloNXGames = URL(string: "\(R.Strings.MeloNXScheme)://gameInfo?scheme=manicemu")!
         static func MeloNXGameLaunch(gameId: String) -> URL { URL(string: "\(R.Strings.MeloNXScheme)://game?id=\(gameId)")! }
         static let FetchXeniOSGames = URL(string: "\(R.Strings.XeniOSScheme)://gameInfo?scheme=manicemu")!

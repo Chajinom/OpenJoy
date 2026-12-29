@@ -478,7 +478,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Controller Skin</string>
+			<string>OpenJoy Controller Skin</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -490,7 +490,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Game Save</string>
+			<string>OpenJoy Game Save</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -502,7 +502,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Zip</string>
+			<string>OpenJoy Zip</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -515,7 +515,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU BIOS</string>
+			<string>OpenJoy BIOS</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -527,7 +527,7 @@
 		</dict>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Manic EMU Config</string>
+			<string>OpenJoy Config</string>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>LSHandlerRank</key>
@@ -556,40 +556,10 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>OAuth</string>
+			<string>OpenJoy</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>manicemu-oauth</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>GoogleOAuth</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.177622908853-bkjvno7a5v14obn3rn70s264afrll6p7</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>MSOauth</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>msauth.com.chajinom.openjoy</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>Manic EMU</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>manicemu</string>
+				<string>openjoy</string>
 			</array>
 		</dict>
 	</array>
@@ -612,69 +582,29 @@
 	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.entertainment</string>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>sidestore</string>
-		<string>atariemulator</string>
-		<string>xenios</string>
-		<string>stikjit</string>
-		<string>stikdebug</string>
-		<string>dukex</string>
-		<string>armsx2</string>
-		<string>armsx2-ios</string>
-		<string>armsx2ios</string>
-		<string>delta</string>
-		<string>retroarch</string>
-		<string>ppsspp</string>
-		<string>provenance</string>
-		<string>gamma</string>
-		<string>gba4ios</string>
-		<string>consolesapp</string>
-		<string>melocafe</string>
-	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>LSSupportsGameMode</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>baidu.com</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<true/>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-			<key>baidupcs.com</key>
-			<dict>
-				<key>NSExceptionAllowsInsecureHTTPLoads</key>
-				<true/>
-				<key>NSIncludesSubdomains</key>
-				<true/>
-			</dict>
-		</dict>
-	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Manic EMU requires the use of Bluetooth functionality to enable communication features for certain games.</string>
+	<string>OpenJoy uses Bluetooth to connect game controllers and enable communication features for certain games.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_manicemu._tcp</string>
 		<string>_ra_netplay._tcp</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Camera access required to capture photos for custom game covers in Manic EMU</string>
+	<string>Camera access required to capture photos for custom game covers in OpenJoy</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Manic EMU needs access to your local network to find and connect with other devices for online gaming.</string>
+	<string>OpenJoy needs access to your local network to find and connect with other devices for online gaming.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Microphone access required for full Nintendo DS game functionality in Manic EMU</string>
+	<string>Microphone access required for full Nintendo DS game functionality in OpenJoy</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Manic EMU requires photo library access to save game screenshots and create custom game covers</string>
+	<string>OpenJoy requires photo library access to save game screenshots and create custom game covers</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Manic EMU requires photo library access to save screenshots and select images for game covers</string>
+	<string>OpenJoy requires photo library access to save screenshots and select images for game covers</string>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.com.chajinom.openjoy</key>
@@ -717,7 +647,6 @@
 	</dict>
 	<key>UIBackgroundModes</key>
 	<array>
-		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UIFileSharingEnabled</key>
@@ -726,7 +655,7 @@
 	<string>LaunchScreen.storyboard</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UIRequiresFullScreen</key>
 	<true/>

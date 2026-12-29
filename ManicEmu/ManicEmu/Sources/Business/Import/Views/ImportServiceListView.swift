@@ -34,24 +34,10 @@ class ImportServiceListView: BaseView {
                 ChevronSheetView.show(sections: [
                     (header: R.string.localizable.addGameLink(),
                      cells: [.iconTitleChevronCell(icon: .symbolImage(R.image.link_iconSymbols()),
-                                                   title: R.string.localizable.addGameLink())]),
-                    (header: R.string.localizable.fetchGamesFromOtherEmulators(),
-                     cells: [
-                        .iconTitleChevronCell(title: R.string.localizable.fetchGamesFromMeloNX()),
-                        .iconTitleChevronCell(title: R.string.localizable.fetchGamesFromXeniOS()),
-                        .iconTitleChevronCell(title: R.string.localizable.fetchGamesFromDukeX()),
-                        .iconTitleChevronCell(title: R.string.localizable.fetchGamesFromARMSX2())
-                     ])
+                                                   title: R.string.localizable.addGameLink())])
                 ], completion: { indexPath in
-                    guard let indexPath else { return }
-                    if indexPath.section == 0 {
-                        AddUrlGameView.show()
-                        return
-                    }
-                    let types: [EmulatorInteractionKit.EmulatorType] = [.meloNX, .xeniOS, .dukeX, .armsx2]
-                    if types.indices.contains(indexPath.row) {
-                        EmulatorInteractionKit.fetchGames(type: types[indexPath.row])
-                    }
+                    guard indexPath != nil else { return }
+                    AddUrlGameView.show()
                 })
             }
         }
@@ -191,7 +177,7 @@ class ImportServiceListView: BaseView {
     
     private func updateServices(objects: Results<ImportService>) {
         services.removeSubrange(4...)
-        services.append(contentsOf: objects.filter({ $0.type != .baiduyun && $0.type != .aliyun }))
+        services.append(contentsOf: objects.filter({ ![.baiduyun, .aliyun, .googledrive, .dropbox, .onedrive, .webdav, .samba, .romm].contains($0.type) }))
         collectionView.reloadSections([1])
     }
     

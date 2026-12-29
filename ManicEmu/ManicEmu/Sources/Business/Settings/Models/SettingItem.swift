@@ -25,21 +25,16 @@ struct SettingItem {
              skinSound,
              retro,
              triggerPro,
-             jit,
              shaders,
              globalCoreSwitch,
-             FAQ,
              feedback,
-             qq,
-             telegram,
-             discord,
              about,
              shareApp,
              clearCache,
              language,
              userAgreement,
              privacyPolicy,
-             featuredItems,
+             licenses,
              coverScraping,
              resetTips,
              dedication
@@ -129,19 +124,19 @@ struct SettingItem {
     
     var iconColors: [UIColor] {
         switch type {
-        case .appearance, .respectSilentMode, .globalCoreSwitch, .discord, .privacyPolicy:
+        case .appearance, .respectSilentMode, .globalCoreSwitch, .privacyPolicy, .licenses:
             [R.Color.Purple]
-        case .theme, .onlinePlay, .FAQ, .featuredItems:
+        case .theme, .onlinePlay:
             [R.Color.Orange]
         case .autoSaveState, .rumble, .feedback, .resetTips:
             [R.Color.Green]
         case .skin, .skinSound, .about, .dedication:
             [R.Color.Pink]
-        case .airPlay, .qq, .telegram, .shareApp, .coverScraping:
+        case .airPlay, .shareApp, .coverScraping:
             [R.Color.Indigo]
         case .quickGame, .iCloud, .triggerPro, .clearCache:
             [R.Color.Yellow]
-        case .fullScreenWhenConnectController, .jit, .language:
+        case .fullScreenWhenConnectController, .language:
             [R.Color.Cyan]
         case .bios, .shaders, .userAgreement:
             [R.Color.Magenta]
@@ -162,18 +157,12 @@ struct SettingItem {
             ASIcon.symbolImage(R.image.icloudsync_iconSymbols(), colors: iconColors)
         case .fullScreenWhenConnectController:
             ASIcon.symbolImage(R.image.fullscreen_iconSymbols(), colors: iconColors)
-        case .FAQ:
-            ASIcon.symbolImage(R.image.faq_iconSymbols(), colors: iconColors)
+        case .licenses:
+            ASIcon.symbol(.booksVertical, colors: iconColors)
         case .feedback:
             ASIcon.symbolImage(R.image.feedback_iconSymbols(), colors: iconColors)
         case .shareApp:
             ASIcon.symbolImage(R.image.shareRa_iconSymbols(), colors: iconColors)
-        case .qq:
-            ASIcon.symbolImage(R.image.qq_iconSymbols(), colors: iconColors)
-        case .telegram:
-            ASIcon.symbolImage(R.image.share_iconSymbols(), colors: iconColors)
-        case .discord:
-            ASIcon.symbolImage(R.image.discord_iconSymbols(), colors: iconColors)
         case .clearCache:
             ASIcon.symbolImage(R.image.clean_iconSymbols(), colors: iconColors)
         case .language:
@@ -202,12 +191,8 @@ struct SettingItem {
             ASIcon.symbolImage(R.image.triggerpro_iconSymbols(), colors: iconColors)
         case .skin:
             ASIcon.symbolImage(R.image.skin_iconSymbols(), colors: iconColors)
-        case .jit:
-            ASIcon.symbolImage(R.image.jit_iconSymbols(), colors: iconColors)
         case .shaders:
             ASIcon.symbolImage(R.image.shaders_iconSymbols(), colors: iconColors)
-        case .featuredItems:
-            ASIcon.symbolImage(R.image.featureditems_iconSymbols(), colors: iconColors)
         case .skinSound:
             ASIcon.symbolImage(R.image.skin_iconSymbols(), colors: iconColors)
         case .globalCoreSwitch:
@@ -231,18 +216,10 @@ struct SettingItem {
             R.string.localizable.airPlayTitle()
         case .iCloud:
             R.string.localizable.iCloudTitle()
-        case .FAQ:
-            R.string.localizable.qaTitle()
         case .feedback:
             R.string.localizable.feedbackTitle()
         case .shareApp:
             R.string.localizable.shareAppTitle()
-        case .qq:
-            R.string.localizable.joinQQTitle()
-        case .telegram:
-            R.string.localizable.joinTelegramTitle()
-        case .discord:
-            R.string.localizable.joinDiscordTitle()
         case .clearCache:
             R.string.localizable.clearCacheTitle()
         case .language:
@@ -251,6 +228,8 @@ struct SettingItem {
             R.string.localizable.userAgreementTitle()
         case .privacyPolicy:
             R.string.localizable.privacyPolicyTitle()
+        case .licenses:
+            R.string.localizable.openSourceLicenses()
         case .fullScreenWhenConnectController:
             R.string.localizable.fullScreenWhenConnectControllerTitle()
         case .autoSaveState:
@@ -273,12 +252,8 @@ struct SettingItem {
             "TriggerPro"
         case .skin:
             R.string.localizable.gamesSpecifySkin()
-        case .jit:
-            "JIT"
         case .shaders:
             R.string.localizable.shaders()
-        case .featuredItems:
-            R.string.localizable.featuredItems()
         case .skinSound:
             R.string.localizable.skinSoundEffects()
         case .globalCoreSwitch:

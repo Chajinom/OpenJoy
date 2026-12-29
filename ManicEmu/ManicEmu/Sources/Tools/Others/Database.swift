@@ -699,69 +699,6 @@ struct Database {
                 Log.debug("[Skin] addEmbedSkins: resource directory unreadable")
             }
             
-#if !SIDE_LOAD
-            if !UserDefaults.standard.bool(forKey: R.DefaultKey.HasImportedPlayCaseSkin) {
-                Log.debug("[Skin] PlayCase: first import")
-                if let contents = try? fileManager.contentsOfDirectory(atPath: resourcePath.appendingPathComponent("PlayCase")) {
-                    let skinNames = contents.filter { $0.hasSuffix(".playcase") }
-                    Log.debug("[Skin] PlayCase: found \(skinNames.count) files")
-                    var embedSkins = [Skin]()
-                    var playcaseIds = Set<String>()
-                    for skinName in skinNames {
-                        guard let controllerSkin = ControllerSkin(fileURL: URL(fileURLWithPath: resourcePath.appendingPathComponent("PlayCase").appendingPathComponent(skinName))),
-                              let hash = FileHashUtil.truncatedHash(url: controllerSkin.fileURL) else {
-                            continue
-                        }
-                        if let existing = realm.object(ofType: Skin.self, forPrimaryKey: hash),
-                           existing.identifier == controllerSkin.identifier {
-                            logSkin("unchanged PlayCase", existing)
-                            continue
-                        }
-                        if let skin = realm.objects(Skin.self).first(where: { $0.identifier == controllerSkin.identifier && $0.skinType != .default }) {
-                            if skin.skinType != .playcase {
-                                logSkin("update (mark PlayCase type)", skin)
-                                try? realm.write {
-                                    skin.skinType = .playcase
-                                }
-                            } else {
-                                logSkin("unchanged PlayCase", skin)
-                            }
-                            continue
-                        }
-                        if realm.objects(Skin.self).where({
-                            $0.identifier == controllerSkin.identifier && $0.skinType == .default
-                        }).count > 0 {
-                            Log.debug("[Skin] skip PlayCase \(controllerSkin.name): identifier belongs to a default skin")
-                            continue
-                        }
-                        guard let skinId = availableSkinId(hash: hash, usedIds: &playcaseIds, gameType: controllerSkin.gameType, realm: realm) else {
-                            Log.debug("[Skin] skip PlayCase \(skinName): no free primary key")
-                            continue
-                        }
-                        let skin = Skin()
-                        skin.id = skinId
-                        skin.identifier = controllerSkin.identifier
-                        skin.name = controllerSkin.name
-                        skin.fileName = controllerSkin.fileURL.lastPathComponent
-                        skin.gameType = controllerSkin.gameType
-                        skin.skinType = .playcase
-                        skin.skinData = CreamAsset.create(objectID: skin.id, propName: "skinData", url: controllerSkin.fileURL)
-                        embedSkins.append(skin)
-                    }
-                    if !embedSkins.isEmpty {
-                        Log.debug("[Skin] PlayCase: will add \(embedSkins.count)")
-                        try? realm.write {
-                            addSkinsIfAbsent(embedSkins, realm: realm)
-                        }
-                    } else {
-                        Log.debug("[Skin] PlayCase: nothing to add")
-                    }
-                } else {
-                    Log.debug("[Skin] PlayCase: directory missing")
-                }
-                UserDefaults.standard.set(true, forKey: R.DefaultKey.HasImportedPlayCaseSkin)
-            }
-#endif
         }
     }
     

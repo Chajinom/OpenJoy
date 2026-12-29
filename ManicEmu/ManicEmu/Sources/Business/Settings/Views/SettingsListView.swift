@@ -101,8 +101,7 @@ class SettingsListView: BaseView {
                 ]
 #endif
             } else if section == .support {
-                datas[section] = [.init(type: .FAQ),
-                                  .init(type: .feedback)]
+                datas[section] = [.init(type: .feedback)]
                 
             } else if section == .others {
                 datas[section] = [.init(type: .about),
@@ -113,7 +112,7 @@ class SettingsListView: BaseView {
                                   .init(type: .language),
                                   .init(type: .userAgreement),
                                   .init(type: .privacyPolicy),
-                                  .init(type: .featuredItems)]
+                                  .init(type: .licenses)]
                 
             }
         }
@@ -294,13 +293,6 @@ class SettingsListView: BaseView {
                                 ThemeSettingView.show()
                             }
                             
-                        case .FAQ:
-                            if UIDevice.isPad {
-                                didTapDetailView?(ASWebView(url: R.URLs.FAQ, showClose: false))
-                            } else {
-                                ASWebView.show(url: R.URLs.FAQ)
-                            }
-                            
                         case .feedback:
                             if MFMailComposeViewController.canSendMail() {
                                 let mailController = MFMailComposeViewController()
@@ -313,12 +305,6 @@ class SettingsListView: BaseView {
                             
                         case .shareApp:
                             ShareManager.shareApp(senderForIpad: UIDevice.isPad ? self : nil)
-                            
-                        case .qq:
-                            UIApplication.shared.open(R.URLs.JoinQQ)
-                            
-                        case .discord:
-                            UIApplication.shared.open(R.URLs.JoinDiscord)
                             
                         case .clearCache:
                             UIView.makeLoading()
@@ -359,6 +345,13 @@ class SettingsListView: BaseView {
                                 ASWebView.show(url: R.URLs.AboutUS)
                             }
                             
+                        case .licenses:
+                            if UIDevice.isPad {
+                                didTapDetailView?(LicensesView(showClose: false))
+                            } else {
+                                LicensesView.show()
+                            }
+                            
                         case .dedication:
                             UIView.makeAlert(title: R.string.localizable.dedicationTitle(),
                                              detail: R.string.localizable.dedicationDetail(),
@@ -385,22 +378,12 @@ class SettingsListView: BaseView {
                                 ICloudSettingView.show()
                             }
                             
-                        case .jit:
-                            if UIDevice.isPad {
-                                didTapDetailView?(JITSettingView(showClose: false))
-                            } else {
-                                JITSettingView.show()
-                            }
-                            
                         case .shaders:
                             if UIDevice.isPad {
                                 didTapDetailView?(ShaderListView(initType: .normal, showClose: false))
                             } else {
                                 ShaderListView.show(initType: .normal)
                             }
-                            
-                        case .featuredItems:
-                            UIApplication.shared.open(R.URLs.PlayCasePromo)
                             
                         case .globalCoreSwitch:
                             if UIDevice.isPad {

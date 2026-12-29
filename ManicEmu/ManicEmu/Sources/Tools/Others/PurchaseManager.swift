@@ -11,9 +11,6 @@ import Foundation
 import StoreKit
 import WidgetKit
 import SmartCodable
-#if !SIDE_LOAD && !DEBUG
-import KeychainAccess
-#endif
 
 enum PurchaseProductType: String, CaseIterable {
     case annual = "com.aoshuang.AnnualPlan"
@@ -23,33 +20,7 @@ enum PurchaseProductType: String, CaseIterable {
 
 struct PurchaseManager {
     
-#if SIDE_LOAD || DEBUG
     static var isMember: Bool = true
-#else
-    private(set) static var isMember: Bool = {
-        let keychain = Keychain(service: R.Config.AppIdentifier)
-        if let isMemberString = keychain[R.Strings.MemberKeyChainKey], !isMemberString.isEmpty {
-            return true
-        }
-        return false
-    }() {
-        didSet {
-            //无变化不操作
-            guard oldValue != isMember else { return }
-            let userDefaults = UserDefaults(suiteName: R.DefaultKey.AppGroupName)
-            userDefaults?.set(isMember, forKey: R.DefaultKey.AppGroupIsPremiumKey)
-            userDefaults?.synchronize()
-            WidgetCenter.shared.reloadAllTimelines()
-            //变更Keychain
-            let keychain = Keychain(service: R.Config.AppIdentifier)
-            keychain[R.Strings.MemberKeyChainKey] = isMember ? R.Strings.MemberKeyChainKey : ""
-            NotificationCenter.default.post(name: R.NotificationName.MembershipChange, object: nil)
-            if !isMember && Settings.defalut.iCloudSyncEnable {
-                Settings.defalut.iCloudSyncEnable = false
-            }
-        }
-    }
-#endif
     
     
     
@@ -58,11 +29,7 @@ struct PurchaseManager {
     private(set) static var isMonthlyMember: Bool = false
     
     
-#if SIDE_LOAD || DEBUG
     private(set) static var isForeverMember: Bool = true
-#else
-    private(set) static var isForeverMember: Bool = false
-#endif
     
     private(set) static var maxFreeTrialDay: Int?
     

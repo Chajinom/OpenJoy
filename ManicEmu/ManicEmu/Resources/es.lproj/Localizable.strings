@@ -1150,3 +1150,7 @@ Si quieres mejorar tu configuración, PlayCase es el complemento perfecto para e
 "ThermalNoticeRecovered" = "El dispositivo se enfrió: configuración original restaurada";
 "DedicationTitle" = "Dedicatorias";
 "DedicationDetail" = "OpenJoy es un fork de ManicEMU y honra la memoria de Lily, a quien se dedicó originalmente este proyecto.\n\nDios te tenga en la gloria; te bendecimos.\n\nIn Memoriam Lily 🌻 — 3 de noviembre de 2023";
+
+"OpenSourceLicenses" = "Licencias de Código Abierto";
+"OpenSourceLicensesDesc" = "OpenJoy es software de código abierto bajo la licencia AGPL-3.0. El código fuente completo está disponible públicamente. Está construido sobre estos extraordinarios proyectos de código abierto:";
+"SourceCode" = "Código Fuente";

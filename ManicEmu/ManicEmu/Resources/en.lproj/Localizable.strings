@@ -1209,3 +1209,7 @@ Press the controller button to complete mapping...";
 "ThermalNoticeRecovered" = "Device cooled down — original settings restored";
 "DedicationTitle" = "Dedications";
 "DedicationDetail" = "OpenJoy is a fork of ManicEMU and honors the memory of Lily, to whom this project was originally dedicated.\n\nMay God keep you in His glory; we bless you.\n\nIn Memoriam Lily 🌻 — Nov 3rd, 2023";
+
+"OpenSourceLicenses" = "Open Source Licenses";
+"OpenSourceLicensesDesc" = "OpenJoy is open source software licensed under the AGPL-3.0. The complete source code is publicly available. It is built upon these outstanding open source projects:";
+"SourceCode" = "Source Code";

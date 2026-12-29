@@ -817,22 +817,11 @@ class PlayViewController: GameViewController {
         updateExternalGameController()
         // Load default core config after JIT is ready (sideload waits for CS_DEBUGGED first).
         LibretroCore.sharedInstance().forbitJIT = manicGame.safeMode
-#if SIDE_LOAD
-        StikJITHostCoordinator.shared.acquireIfNeeded(game: manicGame) { [weak self] in
-            guard let self else { return }
-            self.loadConfig()
-            self.updateSkin()
-            if !self.manicGame.safeMode {
-                self.updateTriggerPro()
-            }
-        }
-#else
         loadConfig()
         updateSkin()
         if !manicGame.safeMode {
             updateTriggerPro()
         }
-#endif
         // In full-screen mode, tap the screen to temporarily show menu and flex buttons.
         view.addTapGesture(handler: { [weak self] _ in
             guard let self, self.isFullScreen else { return }
@@ -914,18 +903,6 @@ class PlayViewController: GameViewController {
             NotificationCenter.default.post(name: R.NotificationName.GameSortChange, object: nil)
         }
         //Libretro已经停止，不要在这里进行注销事项，应该在stop()函数中完成
-        
-#if SIDE_LOAD
-        if LibretroCore.jitAvailable(), manicGame.supportJit, manicGame.jit, !manicGame.safeMode {
-            if StikJITManager.shared.jitLaunchMode == .builtInDebugger, ProcessInfo.processInfo.hasTXM {
-                StikJITHostCoordinator.shared.shutdownJITSession()
-            } else {
-                if #available(iOS 26.0, tvOS 26.0, *), ProcessInfo.processInfo.hasTXM {
-                    _ = StikJITHostCoordinator.shared.openExternalDebugger()
-                }
-            }
-        }
-#endif
         
         //如果是Artic Base配置 离开这个页面的时候需要进行一些清理
         if manicGame.isAzaharArticBase {
@@ -2076,9 +2053,6 @@ extension PlayViewController {
                 
                 //jit
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: .psp)
-                }
                 updateLibretroCoreConfigs(core: .PPSSPP, configs: [
                     .ppsspp_language: languages[manicGame.region],
                     .ppsspp_backend: backend,
@@ -2148,9 +2122,6 @@ extension PlayViewController {
                     
                     //jit
                     let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                    if enableJIT {
-                        setupUniversalScript(gameType: .ds)
-                    }
                     
                     //设置配置
                     updateLibretroCoreConfigs(core: .melonDSDS, configs: [
@@ -2206,9 +2177,6 @@ extension PlayViewController {
                 }
             } else if manicGame.gameType == .n64 {
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: .n64)
-                }
                 updateLibretroCoreConfigs(core: .Mupen64PlushNext, configs: [
                     .mupen64plus_cpucore: (enableJIT ? "dynamic_recompiler" : "cached_interpreter"),
                     .mupen64plus_rdp_plugin: (manicGame.isN64ParaLLEl ? "parallel" : "gliden64"),
@@ -2225,9 +2193,6 @@ extension PlayViewController {
                 ])
             } else if manicGame.gameType == .ps1, manicGame.defaultCore == 0 {
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: .ps1)
-                }
                 let isHardwareRenderer = manicGame.getExtraBool(key: ExtraKey.psxRenderer.rawValue) ?? true
                 
                 updateLibretroCoreConfigs(core: .BeetlePSXHW, configs: [
@@ -2238,9 +2203,6 @@ extension PlayViewController {
                 ])
             } else if manicGame.gameType == .dc || manicGame.isSegaArcade {
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: .dc)
-                }
                 updateDCResolution(manicGame.resolution, reload: false)
                 updateLibretroCoreConfigs(core: .Flycast, configs: [
                     .reicast_language : R.Strings.DCConsoleLanguage[manicGame.region],
@@ -2308,17 +2270,11 @@ extension PlayViewController {
             } else if manicGame.gameType == .dos {
                 //jit
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: .dos)
-                }
                 updateLibretroCoreConfigs(core: .DOSBoxPure, configs: [
                     .dosbox_pure_cpu_core: enableJIT ? "dynamic" : "normal"
                 ])
             } else if manicGame.gameType == .symbian {
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: .symbian)
-                }
                 updateLibretroCoreConfigs(core: .EKA2L1, configs: [
                     .eka2l1_cpu_backend: enableJIT ? "dynarmic" : "dyncom",
                     .eka2l1_device_index: "\(manicGame.usingSymbianDeviceIndex ?? 0)"
@@ -2327,9 +2283,7 @@ extension PlayViewController {
             } else if manicGame.isDolphinCore {
                 var enableManicInterpreter = true
                 let enableJIT = LibretroCore.jitAvailable() && manicGame.jit
-                if enableJIT {
-                    setupUniversalScript(gameType: manicGame.gameType)
-                } else {
+                if !enableJIT {
                     enableManicInterpreter = manicGame.getExtraBool(key: ExtraKey.dolphinManicInterpreter.rawValue) ?? true
                 }
                 updateLibretroCoreConfigs(core: .Dolphin, configs: [

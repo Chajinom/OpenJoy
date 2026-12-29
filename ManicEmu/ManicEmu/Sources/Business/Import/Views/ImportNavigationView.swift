@@ -45,9 +45,7 @@ class ImportNavigationView: BaseView {
             make.centerY.equalToSuperview()
         }
         
-        if UIDevice.isPad {
-            addServiceButton.isHidden = true
-        }
+        addServiceButton.isHidden = true
         
         toolsView.snp.makeConstraints { make in
             make.trailing.equalToSuperview().offset(-R.Size.ContentSpaceLarge)

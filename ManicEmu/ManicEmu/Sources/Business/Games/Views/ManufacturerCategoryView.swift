@@ -147,7 +147,7 @@ class ManufacturerCategoryView: BaseView {
     
     private func updateDatas() {
         deselectAll()
-        manufacturers = Theme.defalut.manufacturerOrder
+        manufacturers = Theme.defalut.manufacturerOrder.filter { !$0.gameTypes.isEmpty }
         collectionView.reloadData()
     }
 }
@@ -161,9 +161,6 @@ extension ManufacturerCategoryView: UICollectionViewDataSource {
         let cell = collectionView.dequeueReusableCell(withClass: ManufacturerCategoryCell.self, for: indexPath)
         let manufacturer = manufacturers[indexPath.row]
         cell.setDatas(normalImage: manufacturer.normalImage, highlightImage: manufacturer.highlightImage)
-        cell.onLongPress = {
-            ASWebView.show(url: R.URLs.manufacturer(manufacturer))
-        }
         cell.onFocusConfirm = { [weak self] in
             guard let self else { return false }
             if self.collectionView(self.collectionView, shouldSelectItemAt: indexPath) {

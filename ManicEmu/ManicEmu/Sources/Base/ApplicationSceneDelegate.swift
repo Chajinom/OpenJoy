@@ -7,7 +7,6 @@
 
 import UIKit
 import GameController
-import OAuthSwift
 import UniformTypeIdentifiers
 
 class ApplicationSceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -59,11 +58,7 @@ class ApplicationSceneDelegate: UIResponder, UIWindowSceneDelegate {
                                 
                             }
                         })
-                        
-#if SIDE_LOAD
-                    StikJITHostCoordinator.shared.enableOnLaunchIfNeeded()
-#endif
-                    
+
                     }
                 }
             }
@@ -124,34 +119,14 @@ class ApplicationSceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
     
     func sceneDidEnterBackground(_ scene: UIScene) {
-#if SIDE_LOAD
-        StikJITHostCoordinator.shared.shutdownForBackground()
-#endif
     }
     
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
         for URLContext in URLContexts {
             let url = URLContext.url
             Log.debug("openURLContexts 回调URL:\(url)")
-            if let scheme = url.scheme {
-                if scheme == R.Strings.OAuthGoogleDriveCallbackHost ||
-                    scheme == R.Strings.OAuthCallbackHost ||
-                    scheme == R.Strings.OAuthOneDriveCallbackHost {
-                    Log.debug("OAuth鉴权回调")
-                    OAuthSwift.handle(url: url)
-                } else if scheme == R.Strings.ManicScheme {
-                    if let host = url.host, host == R.Strings.MeloNXScheme {
-                        EmulatorInteractionKit.processGames(type: .meloNX, callbackUrl: url)
-                    } else if let host = url.host, host == R.Strings.XeniOSScheme {
-                        EmulatorInteractionKit.processGames(type: .xeniOS, callbackUrl: url)
-                    } else if let host = url.host, host == R.Strings.DukeXScheme {
-                        EmulatorInteractionKit.processGames(type: .dukeX, callbackUrl: url)
-                    } else if let host = url.host, host == R.Strings.ARMSX2Scheme {
-                        EmulatorInteractionKit.processGames(type: .armsx2, callbackUrl: url)
-                    } else {
-                        Self.launchGameID = url.lastPathComponent
-                    }
-                }
+            if let scheme = url.scheme, scheme == R.Strings.ManicScheme {
+                Self.launchGameID = url.lastPathComponent
             }
         }
         

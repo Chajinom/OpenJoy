@@ -107,8 +107,16 @@ trap cleanup EXIT
 
 zip_args=(-9 -q -r "$tmp_zip" . -x "*.DS_Store" -x "*/.DS_Store")
 if is_release_target; then
-    echo "Gen System.core: excluding Libretro/system/fbneo"
-    zip_args+=(-x "Libretro/system/fbneo/*")
+    echo "Gen System.core: excluding non-curated platform support files"
+    zip_args+=(-x "Libretro/system/fbneo/*"
+               -x "Libretro/system/PPSSPP/*"
+               -x "Libretro/system/dolphin-emu/*"
+               -x "Libretro/system/mame/*"
+               -x "Libretro/system/prboom/*"
+               -x "ruffle/*"
+               -x "freej2me/*"
+               -x "j2mejs/*"
+               -x "MAME.db")
 fi
 
 (

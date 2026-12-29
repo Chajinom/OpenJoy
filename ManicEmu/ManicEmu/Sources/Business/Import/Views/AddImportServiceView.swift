@@ -18,10 +18,6 @@ class AddImportServiceView: BaseView {
                                                                  titleIcon: .symbol(.cloud))
         navigation.enableClose = false
         var sections = [ASListPage.Section]()
-        sections.append(.init(cells: cloudServices.map({ ASListPage.Cell.iconTitleChevronCell(icon: .image($0.iconImage), title: $0.title) }),
-                              header: .defaultHeader(title: R.string.localizable.importAddCloudServiceTitle()),
-                              decoration: .init(style: .primary)))
-        
         sections.append(.init(cells: LanServices.map({ ASListPage.Cell.iconTitleChevronCell(icon: .image($0.iconImage), title: $0.title) }),
                               header: .defaultHeader(title: R.string.localizable.importAddLanServiceTitle()),
                               decoration: .init(style: .primary)))
@@ -42,9 +38,6 @@ class AddImportServiceView: BaseView {
                 }
                 let service: ImportService
                 if indexPath.section == 0 {
-                    service = cloudServices[indexPath.row]
-                    CloudDriveConnetor.shard.connect(service: service)
-                } else if indexPath.section == 1 {
                     service = LanServices[indexPath.row]
                     LanServiceEditView.show(serviceType: service.type, successHandler: { [weak self] in
                         guard let self = self else { return }
@@ -55,14 +48,6 @@ class AddImportServiceView: BaseView {
             
         }
         return view
-    }()
-    
-    private var cloudServices: [ImportService] = {
-        var services: [ImportService] = []
-        services.append(ImportService.genService(type: .googledrive))
-        services.append(ImportService.genService(type: .dropbox))
-        services.append(ImportService.genService(type: .onedrive))
-        return services
     }()
     
     private var LanServices: [ImportService] = {
